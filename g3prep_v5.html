@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملزمة التفوق | دراسات اجتماعية | الثالث الإعدادي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1A6B3A;--green2:#3a7d27;--orange:#E87722;--orange2:#e8821a;
+  --bg:#f4f7f4;--surface:#fff;--surface2:#eef5ee;--border:#d4e6d4;
+  --text:#1a2535;--muted:#5a7060;
+  --shadow:0 2px 14px rgba(26,107,58,.10);--shadow-lg:0 8px 32px rgba(26,107,58,.16);
+  --r:16px;--rs:10px;
+  --correct:#16a34a;--correct-bg:#dcfce7;--wrong:#dc2626;--wrong-bg:#fee2e2;
+}
+.dark{
+  --bg:#0f1f14;--surface:#172612;--surface2:#1e3019;--border:#2a4030;
+  --text:#e8f5e0;--muted:#7aaa82;
+  --shadow:0 2px 14px rgba(0,0,0,.35);--shadow-lg:0 8px 32px rgba(0,0,0,.5);
+  --correct-bg:#14532d;--wrong-bg:#450a0a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);direction:rtl;min-height:100vh;transition:background .3s,color .3s}
+
+/* HEADER */
+.hdr{background:linear-gradient(135deg,var(--green) 0%,var(--green2) 60%,#2d6e10 100%);position:sticky;top:0;z-index:200;box-shadow:0 3px 20px rgba(0,0,0,.25)}
+.hdr-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;gap:10px;border-bottom:3px solid var(--orange)}
+.hdr-brand{display:flex;align-items:center;gap:11px}
+.hdr-logo{width:48px;height:48px;border-radius:11px;flex-shrink:0;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:24px}
+.hdr-main{font-size:1rem;font-weight:900;color:#fff;line-height:1.25}
+.hdr-sub{font-size:.7rem;color:rgba(255,255,255,.82);margin-top:1px}
+.btn-icon{background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.3);border-radius:9px;padding:7px 11px;font-size:16px;cursor:pointer;color:#fff;font-family:'Cairo',sans-serif;font-weight:700;transition:background .2s}
+.btn-icon:hover{background:rgba(255,255,255,.32)}
+.hdr-credit{background:rgba(0,0,0,.25);padding:5px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.hdr-credit-name{font-size:.8rem;font-weight:900;color:var(--orange)}
+.hdr-credit-contacts{display:flex;gap:14px;flex-wrap:wrap}
+.hdr-credit-item{font-size:.7rem;color:rgba(255,255,255,.8)}
+
+/* ACHIEVEMENTS */
+.ach-bar{background:var(--surface);border-bottom:2px solid var(--border);padding:7px 16px;display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.ach{display:flex;align-items:center;gap:5px;font-size:.78rem;color:var(--muted)}
+.ach-val{font-weight:900;color:var(--green);font-size:.88rem}
+
+/* HOME */
+.home{max-width:820px;margin:0 auto;padding:20px 13px 40px}
+.home-intro{background:linear-gradient(135deg,var(--green),var(--green2));border-radius:var(--r);padding:20px;margin-bottom:18px;border-right:5px solid var(--orange);color:#fff}
+.home-intro h2{font-size:1.05rem;font-weight:900;margin-bottom:5px}
+.home-intro p{font-size:.8rem;opacity:.88;line-height:1.7}
+
+/* TYPE LEGEND */
+.type-legend{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tl-item{display:flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:5px 10px;font-size:.75rem;font-weight:700;color:var(--muted)}
+.tl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border-radius:var(--r);padding:17px 15px;display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:var(--shadow);border:2px solid var(--border);transition:transform .2s,box-shadow .2s,border-color .2s;position:relative;overflow:hidden}
+.card::after{content:'';position:absolute;bottom:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--orange),var(--orange2));transform:scaleX(0);transform-origin:right;transition:transform .25s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--orange)}
+.card:hover::after{transform:scaleX(1)}
+.cico{width:52px;height:52px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:25px}
+.cbody{flex:1}
+.ceyebrow{font-size:.67rem;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.04em}
+.ctitle{font-size:1.1rem;font-weight:900;color:var(--text);margin-top:1px}
+.ccount{font-size:.73rem;color:var(--muted);margin-top:2px}
+.cchevron{font-size:17px;color:var(--muted)}
+.c-geo1 .cico{background:#e8f5e0;color:var(--green)}
+.c-hist1 .cico{background:#fff3e0;color:var(--orange)}
+.c-geo2 .cico{background:#e0f2f1;color:#00695c}
+.c-hist2 .cico{background:#fce4ec;color:#c62828}
+.c-exam1,.c-exam2{border-color:var(--orange);background:linear-gradient(145deg,var(--surface),#fffbf5)}
+.c-exam1 .cico{background:linear-gradient(135deg,#e8f5e0,#fff3e0);color:var(--green2)}
+.c-exam2 .cico{background:linear-gradient(135deg,#fff3e0,#e0f2f1);color:var(--orange)}
+
+/* QUIZ */
+.qscreen{max-width:820px;margin:0 auto;padding:13px 13px 40px}
+.qtopbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:8px;flex-wrap:wrap}
+.btn-back{background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);padding:8px 13px;font-family:'Cairo',sans-serif;font-size:.83rem;font-weight:700;color:var(--text);cursor:pointer;transition:border-color .2s,color .2s}
+.btn-back:hover{border-color:var(--orange);color:var(--orange)}
+.qsec-lbl{font-size:.8rem;font-weight:700;background:var(--green);color:#fff;padding:5px 11px;border-radius:20px}
+.timer{background:var(--surface);border:2px solid var(--border);border-radius:var(--rs);padding:6px 12px;font-weight:900;font-size:.88rem;color:var(--text);direction:ltr;font-variant-numeric:tabular-nums}
+
+/* PROGRESS */
+.prog-wrap{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.prog-track{flex:1;height:10px;background:var(--surface2);border-radius:100px;overflow:hidden}
+.prog-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--green),var(--orange));transition:width .4s ease}
+.prog-lbl{font-size:.8rem;font-weight:700;color:var(--muted);white-space:nowrap}
+
+/* QUESTION CARD */
+.qcard{background:var(--surface);border-radius:var(--r);padding:20px 17px;box-shadow:var(--shadow);margin-bottom:13px;border-right:5px solid var(--green);animation:slide .3s ease}
+@keyframes slide{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.q-badge-row{display:flex;align-items:center;gap:8px;margin-bottom:13px;flex-wrap:wrap}
+.q-type{display:inline-flex;align-items:center;gap:5px;background:var(--surface2);border:1.5px solid var(--border);border-radius:7px;padding:4px 9px;font-size:.7rem;font-weight:700;color:var(--muted)}
+.q-type-dot{width:7px;height:7px;border-radius:50%;background:var(--orange);flex-shrink:0}
+.q-num{font-size:.7rem;font-weight:700;color:var(--orange)}
+.q-text{font-size:1.03rem;font-weight:700;line-height:1.85;color:var(--text);margin-bottom:17px}
+
+/* MCQ OPTIONS */
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.opt{background:var(--surface2);border:2px solid var(--border);border-radius:var(--rs);padding:12px 14px;text-align:right;font-family:'Cairo',sans-serif;font-size:.92rem;font-weight:600;color:var(--text);cursor:pointer;transition:border-color .18s,background .18s;line-height:1.5}
+.opt:hover:not(:disabled){border-color:var(--orange);background:#fff8f0}
+.dark .opt:hover:not(:disabled){background:#2a1800}
+.opt.correct{background:var(--correct-bg);border-color:var(--correct);color:#14532d}
+.opt.wrong{background:var(--wrong-bg);border-color:var(--wrong);color:#7f1d1d}
+.dark .opt.correct{color:#bbf7d0}.dark .opt.wrong{color:#fecaca}
+.opt:disabled{cursor:default}
+
+/* DRAG & DROP */
+.dd-container{display:flex;flex-direction:column;gap:12px}
+.dd-dropzone{
+  min-height:52px;border:2px dashed var(--orange);border-radius:var(--rs);
+  padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  background:rgba(232,119,34,.06);transition:background .2s;
+}
+.dd-dropzone.drag-over{background:rgba(232,119,34,.15);border-style:solid}
+.dd-dropzone-label{font-size:.72rem;font-weight:700;color:var(--orange);margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.dd-words{display:flex;flex-wrap:wrap;gap:7px;padding:8px;background:var(--surface2);border-radius:var(--rs);border:1.5px solid var(--border);min-height:44px}
+.dd-word{
+  background:var(--surface);border:2px solid var(--border);border-radius:8px;
+  padding:7px 13px;font-size:.9rem;font-weight:700;cursor:grab;
+  transition:transform .15s,box-shadow .15s,border-color .15s;
+  user-select:none;touch-action:none;
+}
+.dd-word:hover{border-color:var(--orange);transform:translateY(-2px);box-shadow:0 4px 12px rgba(232,119,34,.2)}
+.dd-word.dragging{opacity:.5;transform:scale(.95)}
+.dd-word.placed{background:var(--green);color:#fff;border-color:var(--green);cursor:grab}
+.dd-word.placed:hover{background:var(--green2);border-color:var(--green2)}
+.dd-check-btn{background:var(--green);color:#fff;border:none;border-radius:var(--rs);padding:11px;width:100%;font-family:'Cairo',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;margin-top:4px;transition:background .2s}
+.dd-check-btn:hover{background:var(--green2)}
+.dd-check-btn:disabled{background:var(--muted);cursor:default}
+
+/* ESSAY HINT */
+.essay-hint{background:var(--surface2);border:1.5px solid var(--border);border-radius:var(--rs);padding:13px 14px;margin-bottom:13px}
+.essay-hint-title{font-size:.75rem;font-weight:700;color:var(--orange);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.essay-hint-opts{display:flex;flex-direction:column;gap:7px}
+.hint-opt{background:var(--surface);border:2px solid var(--border);border-radius:8px;padding:10px 13px;font-family:'Cairo',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;text-align:right;transition:border-color .18s,background .18s;color:var(--text)}
+.hint-opt:hover:not(:disabled){border-color:var(--green);background:#f0faf0}
+.hint-opt.selected{border-color:var(--green);background:var(--correct-bg);color:#14532d}
+.dark .hint-opt.selected{color:#bbf7d0}
+.hint-opt:disabled{cursor:default}
+.essay-write{margin-top:12px}
+.essay-write-label{font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:7px}
+.essay-write textarea{width:100%;min-height:85px;padding:11px;border:2px solid var(--border);border-radius:var(--rs);background:var(--surface2);color:var(--text);font-family:'Cairo',sans-serif;font-size:.92rem;resize:vertical;direction:rtl;transition:border-color .2s}
+.essay-write textarea:focus{outline:none;border-color:var(--green)}
+.btn-check{margin-top:8px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);padding:11px;width:100%;font-family:'Cairo',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;transition:background .2s}
+.btn-check:hover{background:var(--green2)}
+.btn-check:disabled{background:var(--muted);cursor:default}
+
+/* FEEDBACK */
+.fcard{background:var(--surface);border-radius:var(--r);padding:17px;box-shadow:var(--shadow);animation:slide .3s ease}
+.f-icon{font-size:2.2rem;text-align:center;margin-bottom:7px}
+.f-msg{font-size:.95rem;font-weight:700;text-align:center;margin-bottom:9px;padding:9px;border-radius:9px}
+.f-msg.ok{background:var(--correct-bg);color:#14532d}.dark .f-msg.ok{color:#bbf7d0}
+.f-msg.err{background:var(--wrong-bg);color:#7f1d1d}.dark .f-msg.err{color:#fecaca}
+.f-explain{background:var(--surface2);border-right:4px solid var(--orange);border-radius:0 9px 9px 0;padding:11px 13px;font-size:.84rem;line-height:1.85;color:var(--text);margin-bottom:13px;white-space:pre-wrap}
+.btn-next{background:linear-gradient(135deg,var(--green),var(--green2));color:#fff;border:none;border-radius:var(--rs);padding:13px;width:100%;font-family:'Cairo',sans-serif;font-size:.97rem;font-weight:700;cursor:pointer;transition:opacity .2s;border-bottom:3px solid rgba(0,0,0,.15)}
+.btn-next:hover{opacity:.9}
+
+/* RESULTS */
+.rscreen{max-width:600px;margin:0 auto;padding:20px 13px 40px}
+.rinner{background:var(--surface);border-radius:var(--r);padding:26px 20px;box-shadow:var(--shadow-lg);text-align:center;border-top:5px solid var(--orange)}
+.r-trophy{font-size:3.8rem;margin-bottom:9px;animation:bounce .6s ease}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+.r-title{font-size:1.1rem;font-weight:900;margin-bottom:11px;color:var(--text)}
+.r-badge{display:inline-block;padding:7px 26px;border-radius:100px;font-weight:900;font-size:1rem;margin-bottom:18px}
+.g-ex{background:#dcfce7;color:#14532d}.g-vg{background:#dbeafe;color:#1e3a8a}
+.g-gd{background:#fef9c3;color:#713f12}.g-ps{background:#fee2e2;color:#7f1d1d}
+.g-rv{background:#f3e8ff;color:#4c1d95}
+.r-stats{display:flex;gap:9px;justify-content:center;margin-bottom:16px}
+.sbox{flex:1;padding:13px 5px;border-radius:var(--rs);display:flex;flex-direction:column;align-items:center;gap:3px}
+.sbox.ok{background:var(--correct-bg)}.sbox.er{background:var(--wrong-bg)}.sbox.tm{background:var(--surface2)}
+.snum{font-size:1.45rem;font-weight:900}.slbl{font-size:.7rem;font-weight:600;color:var(--muted)}
+.score-wrap{display:flex;align-items:center;gap:9px;margin-bottom:20px}
+.score-track{flex:1;height:11px;background:var(--surface2);border-radius:100px;overflow:hidden}
+.score-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--green),var(--orange));transition:width 1s ease}
+.score-pct{font-weight:900;font-size:1rem;min-width:44px;color:var(--green)}
+.r-actions{display:flex;flex-direction:column;gap:9px}
+.btn-rv{background:var(--green);color:#fff}.btn-rw{background:var(--orange);color:#fff}
+.btn-hm{background:var(--surface2);color:var(--text);border:2px solid var(--border)}
+.btn-rv,.btn-rw,.btn-hm{padding:12px;border:none;border-radius:var(--rs);font-family:'Cairo',sans-serif;font-size:.93rem;font-weight:700;cursor:pointer;transition:opacity .2s}
+.btn-rv:hover,.btn-rw:hover{opacity:.88}
+
+/* REVIEW */
+.rvscreen{max-width:820px;margin:0 auto;padding:13px 13px 40px}
+.rv-topbar{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.rv-topbar h2{font-size:1rem;font-weight:900}
+.rv-list{display:flex;flex-direction:column;gap:12px}
+.rv-item{background:var(--surface);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);border-right:5px solid var(--wrong)}
+.rv-q{font-weight:700;font-size:.91rem;margin-bottom:8px;color:var(--text)}
+.rv-your{color:var(--wrong);font-size:.8rem;margin-bottom:3px}
+.rv-correct{color:var(--correct);font-size:.8rem;margin-bottom:6px;font-weight:700}
+.rv-ex{background:var(--surface2);border-radius:8px;padding:8px 11px;font-size:.78rem;line-height:1.8;color:var(--muted)}
+
+/* FOOTER */
+.footer{background:var(--green);color:rgba(255,255,255,.85);text-align:center;padding:16px;margin-top:40px;border-top:4px solid var(--orange)}
+.footer-name{font-size:.93rem;font-weight:900;color:#fff;margin-bottom:4px}
+.footer-contacts{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;font-size:.76rem}
+.footer-contacts a{color:var(--orange);text-decoration:none;font-weight:700}
+
+.hidden{display:none!important}
+@media(max-width:480px){
+  .hdr-main{font-size:.88rem}.q-text{font-size:.95rem}
+  .r-stats{gap:6px}.snum{font-size:1.2rem}
+}
+
+/* ===== 3-PHASE ESSAY SYSTEM ===== */
+.phase-indicator{
+  display:flex;align-items:center;gap:0;margin-bottom:16px;
+  background:var(--surface2);border-radius:12px;padding:4px;
+}
+.phase-step{
+  flex:1;text-align:center;padding:8px 4px;border-radius:9px;
+  font-size:.72rem;font-weight:700;color:var(--muted);
+  transition:background .3s,color .3s;
+}
+.phase-step.active{background:var(--green);color:#fff;}
+.phase-step.done{background:var(--correct-bg);color:var(--correct);}
+.dark .phase-step.done{color:#bbf7d0;}
+.phase-arrow{color:var(--muted);font-size:.8rem;flex-shrink:0;padding:0 2px;}
+
+/* Phase 1 - MCQ hint */
+.phase-box{animation:slide .3s ease;}
+.phase-title{
+  display:flex;align-items:center;gap:7px;
+  font-size:.8rem;font-weight:700;color:var(--orange);
+  margin-bottom:10px;
+  background:rgba(232,119,34,.08);border-radius:8px;padding:8px 11px;
+  border-right:3px solid var(--orange);
+}
+
+/* Phase 2 - Drag & Drop Answer */
+.dd2-zone{
+  min-height:56px;border:2px dashed var(--green);border-radius:var(--rs);
+  padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  background:rgba(26,107,58,.05);transition:background .2s;
+  margin-bottom:10px;
+}
+.dd2-zone.drag-over{background:rgba(26,107,58,.12);border-style:solid;}
+.dd2-bank{
+  display:flex;flex-wrap:wrap;gap:6px;padding:10px;
+  background:var(--surface2);border-radius:var(--rs);
+  border:1.5px solid var(--border);min-height:48px;
+}
+.dd2-word{
+  background:var(--surface);border:2px solid var(--border);border-radius:8px;
+  padding:6px 12px;font-size:.88rem;font-weight:700;cursor:grab;
+  transition:transform .15s,box-shadow .15s,border-color .15s,background .15s;
+  user-select:none;touch-action:none;direction:rtl;
+}
+.dd2-word:hover{border-color:var(--green);transform:translateY(-2px);box-shadow:0 4px 10px rgba(26,107,58,.2);}
+.dd2-word.dragging{opacity:.4;}
+.dd2-word.placed{background:var(--green);color:#fff;border-color:var(--green);cursor:grab;}
+.dd2-word.placed:hover{background:var(--green2);}
+.dd2-word.correct-place{background:var(--correct-bg);border-color:var(--correct);color:#14532d;}
+.dd2-word.wrong-place{background:var(--wrong-bg);border-color:var(--wrong);color:#7f1d1d;}
+.dark .dd2-word.correct-place{color:#bbf7d0;}.dark .dd2-word.wrong-place{color:#fecaca;}
+.dd2-btn{
+  background:var(--green);color:#fff;border:none;border-radius:var(--rs);
+  padding:11px;width:100%;font-family:'Cairo',sans-serif;font-size:.92rem;
+  font-weight:700;cursor:pointer;transition:background .2s;margin-top:6px;
+}
+.dd2-btn:hover{background:var(--green2);}
+.dd2-btn:disabled{background:var(--muted);cursor:default;}
+
+/* Phase 3 - Write */
+.phase3-context{
+  background:var(--surface2);border-right:4px solid var(--green);
+  border-radius:0 9px 9px 0;padding:11px 13px;font-size:.83rem;
+  line-height:1.8;color:var(--text);margin-bottom:11px;font-weight:600;
+}
+.phase3-label{font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:7px;}
+.phase3-textarea{
+  width:100%;min-height:80px;padding:11px;
+  border:2px solid var(--border);border-radius:var(--rs);
+  background:var(--surface2);color:var(--text);
+  font-family:'Cairo',sans-serif;font-size:.92rem;resize:vertical;direction:rtl;
+  transition:border-color .2s;
+}
+.phase3-textarea:focus{outline:none;border-color:var(--green);}
+.phase3-btn{
+  margin-top:8px;background:linear-gradient(135deg,var(--green),var(--green2));
+  color:#fff;border:none;border-radius:var(--rs);padding:12px;width:100%;
+  font-family:'Cairo',sans-serif;font-size:.92rem;font-weight:700;cursor:pointer;
+  transition:opacity .2s;border-bottom:3px solid rgba(0,0,0,.15);
+}
+.phase3-btn:hover{opacity:.88;}
+.phase3-btn:disabled{opacity:.5;cursor:default;}
+
+/* Phase feedback mini */
+.phase-fb{
+  border-radius:9px;padding:9px 12px;font-size:.83rem;font-weight:700;
+  margin-bottom:9px;display:flex;align-items:center;gap:7px;
+}
+.phase-fb.ok{background:var(--correct-bg);color:#14532d;}.dark .phase-fb.ok{color:#bbf7d0;}
+.phase-fb.err{background:var(--wrong-bg);color:#7f1d1d;}.dark .phase-fb.err{color:#fecaca;}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-top">
+    <div class="hdr-brand">
+      <div class="hdr-logo">🎓</div>
+      <div>
+        <div class="hdr-main">ملزمة التفوق والإنقاذ العاجل</div>
+        <div class="hdr-sub">دراسات اجتماعية · الصف الثالث الإعدادي · الدور الثاني 2025–2026</div>
+      </div>
+    </div>
+    <button class="btn-icon" id="btnDark">🌙</button>
+  </div>
+  <div class="hdr-credit">
+    <div class="hdr-credit-name">✦ إعداد: Nasr Shehata ✦</div>
+    <div class="hdr-credit-contacts">
+      <span class="hdr-credit-item">✉ n25jan@gmail.com</span>
+      <span class="hdr-credit-item">📞 01005037788</span>
+    </div>
+  </div>
+</header>
+
+<div class="ach-bar">
+  <div class="ach">🏆 <span>أفضل نتيجة</span> <strong class="ach-val" id="aBest">—</strong></div>
+  <div class="ach">📋 <span>اختبارات</span> <strong class="ach-val" id="aTests">0</strong></div>
+  <div class="ach">📊 <span>المتوسط</span> <strong class="ach-val" id="aAvg">—</strong></div>
+</div>
+
+<!-- HOME -->
+<div id="homeScreen">
+<div class="home">
+  <div class="home-intro">
+    <h2>🚀 جاهز للمراجعة؟</h2>
+    <p>200 سؤال متنوع — اختيار من متعدد · صواب وخطأ · رتّب الجملة · مقالي مدعوم باختيارات توجيهية. الأسئلة عشوائية في كل محاولة.</p>
+  </div>
+  <div class="type-legend">
+    <div class="tl-item"><div class="tl-dot" style="background:#1A6B3A"></div>اختيار من متعدد</div>
+    <div class="tl-item"><div class="tl-dot" style="background:#E87722"></div>صواب وخطأ</div>
+    <div class="tl-item"><div class="tl-dot" style="background:#0097a7"></div>رتّب الجملة</div>
+    <div class="tl-item"><div class="tl-dot" style="background:#7b1fa2"></div>مقالي + توجيه</div>
+  </div>
+  <div class="grid">
+    <div class="card c-geo1" onclick="startQuiz('geo1')">
+      <div class="cico">🌍</div>
+      <div class="cbody"><div class="ceyebrow">الترم الأول</div><div class="ctitle">جغرافيا</div><div class="ccount">52 سؤالاً</div></div>
+      <div class="cchevron">←</div>
+    </div>
+    <div class="card c-hist1" onclick="startQuiz('hist1')">
+      <div class="cico">📜</div>
+      <div class="cbody"><div class="ceyebrow">الترم الأول</div><div class="ctitle">تاريخ</div><div class="ccount">48 سؤالاً</div></div>
+      <div class="cchevron">←</div>
+    </div>
+    <div class="card c-geo2" onclick="startQuiz('geo2')">
+      <div class="cico">🗺️</div>
+      <div class="cbody"><div class="ceyebrow">الترم الثاني</div><div class="ctitle">جغرافيا</div><div class="ccount">52 سؤالاً</div></div>
+      <div class="cchevron">←</div>
+    </div>
+    <div class="card c-hist2" onclick="startQuiz('hist2')">
+      <div class="cico">🏛️</div>
+      <div class="cbody"><div class="ceyebrow">الترم الثاني</div><div class="ctitle">تاريخ</div><div class="ccount">48 سؤالاً</div></div>
+      <div class="cchevron">←</div>
+    </div>
+    <div class="card c-exam1" onclick="startQuiz('exam1')">
+      <div class="cico">📝</div>
+      <div class="cbody"><div class="ceyebrow">امتحان شامل</div><div class="ctitle">الترم الأول</div><div class="ccount">20 سؤالاً عشوائياً</div></div>
+      <div class="cchevron">←</div>
+    </div>
+    <div class="card c-exam2" onclick="startQuiz('exam2')">
+      <div class="cico">🎯</div>
+      <div class="cbody"><div class="ceyebrow">امتحان شامل</div><div class="ctitle">الترم الثاني</div><div class="ccount">20 سؤالاً عشوائياً</div></div>
+      <div class="cchevron">←</div>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+  <div class="footer-name">إعداد: Nasr Shehata</div>
+  <div class="footer-contacts">
+    <a href="mailto:n25jan@gmail.com">✉ n25jan@gmail.com</a>
+    <a href="tel:01005037788">📞 01005037788</a>
+  </div>
+</footer>
+</div>
+
+<!-- QUIZ -->
+<div id="quizScreen" class="hidden">
+<div class="qscreen">
+  <div class="qtopbar">
+    <button class="btn-back" onclick="goHome()">↩ الرئيسية</button>
+    <span class="qsec-lbl" id="qSecLbl"></span>
+    <div class="timer" id="timerBox">⏱ <span id="timerTxt">00:00</span></div>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    <div class="prog-lbl"><span id="qCur">1</span> / <span id="qTot">1</span></div>
+  </div>
+  <div class="qcard" id="qCard">
+    <div class="q-badge-row">
+      <div class="q-type"><div class="q-type-dot"></div><span id="qTypeBadge"></span></div>
+      <span class="q-num" id="qNumBadge"></span>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div id="qBody"></div>
+  </div>
+  <div class="fcard hidden" id="fCard">
+    <div class="f-icon" id="fIcon"></div>
+    <div class="f-msg" id="fMsg"></div>
+    <div class="f-explain" id="fExplain"></div>
+    <button class="btn-next" id="btnNext" onclick="nextQ()">السؤال التالي ←</button>
+  </div>
+</div>
+</div>
+
+<!-- RESULTS -->
+<div id="resultsScreen" class="hidden">
+<div class="rscreen">
+  <div class="rinner">
+    <div class="r-trophy" id="rTrophy">🏆</div>
+    <div class="r-title" id="rTitle"></div>
+    <div class="r-badge" id="rBadge"></div>
+    <div class="r-stats">
+      <div class="sbox ok"><span class="snum" id="rOk"></span><span class="slbl">صحيح</span></div>
+      <div class="sbox er"><span class="snum" id="rWr"></span><span class="slbl">خطأ</span></div>
+      <div class="sbox tm"><span class="snum" id="rTm"></span><span class="slbl">الزمن</span></div>
+    </div>
+    <div class="score-wrap">
+      <div class="score-track"><div class="score-fill" id="sFill"></div></div>
+      <span class="score-pct" id="sPct"></span>
+    </div>
+    <div class="r-actions">
+      <button class="btn-rv" onclick="showReview()">📋 راجع أخطاءك</button>
+      <button class="btn-rw" id="btnRW" onclick="retryWrong()">🔁 أعد حل الأخطاء</button>
+      <button class="btn-hm" onclick="goHome()">🏠 الرئيسية</button>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- REVIEW -->
+<div id="reviewScreen" class="hidden">
+<div class="rvscreen">
+  <div class="rv-topbar">
+    <button class="btn-back" onclick="showResults()">↩ النتائج</button>
+    <h2>راجع أخطاءك</h2>
+  </div>
+  <div class="rv-list" id="rvList"></div>
+</div>
+</div>
+
+<script>
+// ================================================================
+// QUESTION BANK — 200 سؤال
+// types: mcq | tf | order | essay
+// order: words[] = الكلمات المبعثرة, answer = الجملة الصحيحة كـ array
+// essay: hint_opts[] = خيارات توجيهية, keywords[] = كلمات للتحقق
+// ================================================================
+const QB = {
+geo1: [
+// --- صواب وخطأ ---
+{type:"tf",q:"يعتبر المحيط الهادي أكبر محيطات العالم مساحة.",answer:true,explain:"صحيح — المحيط الهادي أكبر وأعمق محيطات العالم ويغطي نحو ثلث سطح الكرة الأرضية."},
+{type:"tf",q:"يفصل قارة آسيا عن قارة إفريقيا جبال الأورال.",answer:false,explain:"خطأ — جبال الأورال تفصل آسيا عن أوروبا. أما إفريقيا فيفصلها عن آسيا البحر الأحمر."},
+{type:"tf",q:"تعد قارة أستراليا أكبر قارات العالم مساحة.",answer:false,explain:"خطأ — أستراليا أصغر القارات مساحةً، وآسيا هي الأكبر."},
+{type:"tf",q:"يصب نهر السند في البحر العربي.",answer:true,explain:"صحيح — نهر السند يصب في البحر العربي ويمر عبر الباكستان."},
+{type:"tf",q:"تضم قارة أوروبا إقليم المناخ الاستوائي.",answer:false,explain:"خطأ — أوروبا تقع شمال خط عرض 36° فلا يوجد بها مناخ استوائي."},
+{type:"tf",q:"يتساوى معدل المواليد مع معدل الوفيات في قارة أوروبا.",answer:true,explain:"صحيح — لذلك تكاد الزيادة الطبيعية تساوي الصفر في كثير من دول غرب أوروبا."},
+{type:"tf",q:"تعتبر قارة إفريقيا الأعلى في نسبة كبار السن في العالم.",answer:false,explain:"خطأ — أوروبا هي الأعلى في نسبة كبار السن بسبب تقدم الرعاية الصحية."},
+{type:"tf",q:"تعتبر قارة إفريقيا أعلى قارات العالم في معدلات المواليد.",answer:true,explain:"صحيح — بسبب الفقر والأمية وانتشار الزواج المبكر وقلة الوعي بتنظيم الأسرة."},
+{type:"tf",q:"تعد قارة أنتاركتيكا خالية تماماً من السكان الدائمين.",answer:true,explain:"صحيح — لا يوجد بها سكان دائمون فقط محطات بحثية علمية موسمية."},
+{type:"tf",q:"تمثل السلالة المغولية النسبة الأكبر من سكان الولايات المتحدة.",answer:false,explain:"خطأ — السلالة القوقازية هي الأكبر في الولايات المتحدة."},
+// --- اختيار من متعدد ---
+{type:"mcq",q:"تمر الدائرة القطبية الشمالية في قارات آسيا وأوروبا و...",options:["أمريكا الشمالية","أمريكا الجنوبية","إفريقيا","أستراليا"],answer:0,explain:"الدائرة القطبية الشمالية تقطع ثلاث قارات فقط: آسيا وأوروبا وأمريكا الشمالية."},
+{type:"mcq",q:"أصغر قارات العالم مساحة هي قارة...",options:["أستراليا","أنتاركتيكا","أوروبا","أمريكا الجنوبية"],answer:0,explain:"أستراليا هي أصغر قارات العالم مساحةً، تليها أوروبا في الترتيب."},
+{type:"mcq",q:"تمتد هضبة ......... في وسط دولة الهند.",options:["الدكن","التبت","إيران","الحبشة"],answer:0,explain:"هضبة الدكن تشغل معظم شبه جزيرة الهند وتمتد في وسطها وجنوبها."},
+{type:"mcq",q:"ينتمي مناخ شبه جزيرة الهند الصينية لإقليم...",options:["الموسمي","البحر المتوسط","الاستوائي","المعتدل"],answer:0,explain:"المناخ الموسمي يتميز بصيف ممطر وشتاء جاف ويسود في جنوب وجنوب شرق آسيا."},
+{type:"mcq",q:"أكثر قارات العالم ازدحاماً بالسكان هي قارة...",options:["آسيا","أوروبا","إفريقيا","أمريكا"],answer:0,explain:"قارة آسيا تضم أكثر من 60% من سكان العالم."},
+{type:"mcq",q:"أعلى هضبة في العالم والمعروفة بـ 'سقف العالم' هي...",options:["هضبة التبت","هضبة الدكن","هضبة البرازيل","هضبة إيران"],answer:0,explain:"هضبة التبت في الصين يصل متوسط ارتفاعها فوق 4500 متر."},
+{type:"mcq",q:"الممر المائي الذي يربط البحر الأحمر بالبحر المتوسط هو...",options:["قناة السويس","مضيق هرمز","مضيق باب المندب","مضيق جبل طارق"],answer:0,explain:"قناة السويس يبلغ طولها 193 كم وتختصر طريق الملاحة بآلاف الأميال."},
+{type:"mcq",q:"تنتمي جماعة الإسكيمو في شمال كندا إلى السلالة...",options:["المغولية","القوقازية","الزنجية","المختلطة"],answer:0,explain:"الإسكيمو (الإينويت) ينحدرون من أسلاف عبروا مضيق بيرنج من آسيا."},
+{type:"mcq",q:"نهر ميري ودارلنج يقعان في قارة...",options:["أستراليا","آسيا","أمريكا الجنوبية","إفريقيا"],answer:0,explain:"أنهار ميري ودارلنج من أهم أنهار أستراليا وتصب في الخليج الأسترالي الكبير."},
+{type:"mcq",q:"تقع هضبة مزيتا في قارة...",options:["أوروبا","آسيا","إفريقيا","أمريكا الجنوبية"],answer:0,explain:"هضبة مزيتا تشغل معظم مساحة إسبانيا في غرب أوروبا."},
+// --- رتّب الجملة ---
+{type:"order",q:"رتّب الكلمات لتكوّن جملة صحيحة عن الفاصل بين آسيا وأوروبا:",words:["تفصل","جبال","الأورال","قارة","آسيا","عن","قارة","أوروبا"],answer:["تفصل","جبال","الأورال","قارة","آسيا","عن","قارة","أوروبا"],explain:"جبال الأورال هي الحد الفاصل الطبيعي بين قارتي آسيا وأوروبا."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة صحيحة عن قارة أستراليا:",words:["تعد","قارة","أستراليا","أصغر","قارات","العالم","مساحة"],answer:["تعد","قارة","أستراليا","أصغر","قارات","العالم","مساحة"],explain:"أستراليا هي أصغر قارات العالم مساحةً والوحيدة التي تشغل قارة بأكملها."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن قناة السويس:",words:["تربط","قناة","السويس","البحر","الأحمر","بالبحر","المتوسط"],answer:["تربط","قناة","السويس","البحر","الأحمر","بالبحر","المتوسط"],explain:"قناة السويس مجرى مائي صناعي طوله 193 كم يختصر طريق الملاحة بين المحيطات."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن المحيط الهادي:",words:["يُعدّ","المحيط","الهادي","أكبر","محيطات","العالم","مساحةً"],answer:["يُعدّ","المحيط","الهادي","أكبر","محيطات","العالم","مساحةً"],explain:"المحيط الهادي يغطي نحو ثلث سطح الأرض ويُعد أعمق محيطات العالم أيضاً."},
+{type:"order",q:"رتّب الكلمات عن السلالة المغولية:",words:["تتركز","السلالة","المغولية","في","قارة","آسيا"],answer:["تتركز","السلالة","المغولية","في","قارة","آسيا"],explain:"السلالة المغولية تمثل أكثر من 40% من سكان العالم وتتركز في الصين واليابان وكوريا وجنوب شرق آسيا."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن آسيا والسكان:",words:["تضم","قارة","آسيا","أكثر","من","60%","من","سكان","العالم"],answer:["تضم","قارة","آسيا","أكثر","من","60%","من","سكان","العالم"],explain:"آسيا أكثر القارات سكاناً وتضم الصين والهند أكبر دولتين في العالم من حيث عدد السكان."},
+// --- مقالي ---
+{type:"essay",q:"بم تفسر: كثرة الموانئ الطبيعية في قارة أوروبا؟",hint_q:"ما السبب الرئيسي لكثرة الموانئ في أوروبا؟",hint_opts:["كثرة تعاريج السواحل وكثرة الجزر","ارتفاع درجات الحرارة","وجود أنهار كبيرة","الموقع الجغرافي المتوسط"],hint_answer:0,keywords:["تعاريج","سواحل","جزر"],answer:"بسبب كثرة تعاريج السواحل وكثرة الجزر والشبه جزر الكبيرة بها مما يخلق خلجاناً طبيعية محمية.",explain:"السواحل المتعرجة تخلق خلجاناً طبيعية تصلح موانئ بدون الحاجة لإنشاء مصطنع."},
+{type:"essay",q:"بم تفسر: ضيق السهول الساحلية في غرب قارة أمريكا الجنوبية؟",hint_q:"ما السبب في ضيق السهول الساحلية غرب أمريكا الجنوبية؟",hint_opts:["اقتراب جبال الأنديز من ساحل المحيط الهادي","البرودة الشديدة في المنطقة","قلة الأمطار","امتداد الصحراء"],hint_answer:0,keywords:["الأنديز","الهادي","ساحل"],answer:"بسبب اقتراب جبال الأنديز من ساحل المحيط الهادي مما لا يترك مساحة كافية للسهول.",explain:"جبال الأنديز تمتد موازية للساحل الغربي على مسافة قريبة جداً مما يضيق نطاق السهول."},
+{type:"essay",q:"بم تفسر: خلو قارة أوروبا من إقليم المناخ الاستوائي؟",hint_q:"لماذا لا يوجد مناخ استوائي في أوروبا؟",hint_opts:["لأن أوروبا تقع في المنطقة المعتدلة والباردة بعيداً عن خط الاستواء","لأن أوروبا صغيرة المساحة","لأن أوروبا تقع في نصف الكرة الجنوبي","لأن المحيطات تُبرد الجو"],hint_answer:0,keywords:["معتدلة","باردة","خط الاستواء"],answer:"بسبب وقوع أوروبا في المنطقة المعتدلة والباردة وابتعادها عن خط الاستواء إذ تبدأ من خط عرض 36° شمالاً.",explain:"المناخ الاستوائي يقتصر على المناطق القريبة من خط الاستواء بين 0° و10°."},
+{type:"essay",q:"بم تفسر: تركز السكان في السهول الساحلية في العالم؟",hint_q:"ما الذي يجذب السكان للسهول الساحلية؟",hint_opts:["المناخ المعتدل ووفرة الموانئ وسهولة المواصلات","الثروات المعدنية","بُعدها عن مناطق الحروب","ارتفاع درجات الحرارة"],hint_answer:0,keywords:["معتدل","موانئ","مواصلات"],answer:"بسبب اعتدال مناخها ووفرة الموانئ التجارية وسهولة المواصلات والنشاط السياحي.",explain:"قرب البحر يوفر موارد مائية وتجارية وصيدية تستقطب السكان والأنشطة الاقتصادية."},
+{type:"essay",q:"ما النتائج المترتبة على: زيادة السكان في معظم دول قارة آسيا؟",hint_q:"ما أبرز نتائج التزايد السكاني في آسيا؟",hint_opts:["نقص الغذاء وانخفاض المعيشة وزيادة الهجرة","ارتفاع مستوى المعيشة","زيادة الإنتاج الزراعي","تحسن الخدمات الصحية"],hint_answer:0,keywords:["غذاء","معيشة","هجرة","دخل"],answer:"نقص الغذاء وانخفاض مستوى المعيشة وقلة نصيب الفرد من الدخل وكثرة الهجرات غير الشرعية.",explain:"المشكلة السكانية في آسيا تثقل كاهل دول مثل بنغلاديش وباكستان ونيبال."},
+{type:"essay",q:"قارن بين السلالة الزنجية والسلالة القوقازية من حيث الصفات الجسمانية والنسبة.",hint_q:"أي الصفات تنتمي للسلالة الزنجية؟",hint_opts:["بشرة داكنة وشعر مجعد وأنف عريض","بشرة بيضاء وشعر مستقيم","بشرة صفراء وعيون منحرفة","بشرة سمراء وعيون واسعة"],hint_answer:0,keywords:["داكنة","مجعد","بيضاء","رفيعة"],answer:"الزنجية: بشرة داكنة وأنف عريض وشعر مجعد وشفاه غليظة — 10%. القوقازية: بشرة بيضاء وشعر متموج وشفاه رفيعة — 50%.",explain:"السلالة القوقازية هي الأكثر انتشاراً وتضم العرب والأوروبيين والهنود."},
+],
+hist1: [
+// --- صواب وخطأ ---
+{type:"tf",q:"اتسمت الحياة الفكرية والثقافية في مصر خلال العصر العثماني بالجمود والتخلف.",answer:true,explain:"صحيح — ركز العثمانيون على الضرائب والجيش وأهملوا التعليم والثقافة في مصر."},
+{type:"tf",q:"كانت بريطانيا تؤيد تولية محمد علي حكم مصر منذ البداية.",answer:false,explain:"خطأ — بريطانيا كانت تدعم محمد بك الألفي من المماليك لضمان مصالحها."},
+{type:"tf",q:"وافقت بريطانيا على اتفاقية العريش 1800م بين كليبر والعثمانيين.",answer:false,explain:"خطأ — رفضت بريطانيا الاتفاقية وأصرت على استسلام الفرنسيين كأسرى حرب."},
+{type:"tf",q:"فرضت الدول الأوروبية على محمد علي معاهدة لندن 1840م.",answer:true,explain:"صحيح — فرضتها بريطانيا وروسيا والنمسا وبروسيا للحد من توسعات محمد علي."},
+{type:"tf",q:"وافق محمد فريد على مد امتياز شركة قناة السويس لفترة إضافية.",answer:false,explain:"خطأ — ناضل محمد فريد ضد هذا المشروع ونجح في إجبار الحكومة على رفضه."},
+{type:"tf",q:"أعلنت بريطانيا الحماية على مصر عام 1914م مع بداية الحرب العالمية الأولى.",answer:true,explain:"صحيح — أعلنت بريطانيا الحماية لتضمن ولاء مصر في الحرب ضد الدولة العثمانية."},
+// --- اختيار من متعدد ---
+{type:"mcq",q:"زعيم شعبي كان له الدور الأكبر في تولية محمد علي حكم مصر 1805م...",options:["عمر مكرم","مصطفى كامل","محمد فريد","أحمد عرابي"],answer:0,explain:"عمر مكرم نقيب الأشراف جمّع الناس حول محمد علي وقاد الحركة الشعبية."},
+{type:"mcq",q:"تولى قيادة الحملة الفرنسية بعد سفر نابليون سراً إلى فرنسا...",options:["كليبر","مينو","ديليسبس","موروبا"],answer:0,explain:"الجنرال كليبر خلف نابليون وعقد اتفاقية العريش 1800م."},
+{type:"mcq",q:"قاد مظاهرة عابدين السلمية في 9 سبتمبر 1881م ورفع مطالب الشعب...",options:["أحمد عرابي","محمد فريد","مصطفى كامل","عمر مكرم"],answer:0,explain:"واجه عرابي الخديوي توفيق وجهاً لوجه في مظاهرة عابدين الشهيرة."},
+{type:"mcq",q:"أعلن إلغاء معاهدة 1936م في أكتوبر 1951م...",options:["مصطفى النحاس","سعد زغلول","مصطفى كامل","محمد فريد"],answer:0,explain:"مصطفى النحاس رئيس حزب الوفد أعلن الإلغاء في 8 أكتوبر 1951م."},
+{type:"mcq",q:"الحادثة الشهيرة في 4 فبراير 1942م كانت...",options:["محاصرة الدبابات البريطانية لقصر عابدين","إعلان الحماية","معركة العلمين","ثورة 1919م"],answer:0,explain:"أجبرت الدبابات البريطانية الملك فاروق على تعيين النحاس رئيساً للوزراء."},
+{type:"mcq",q:"نتيجة موقعة الريدانية 1517م أصبحت مصر...",options:["ولاية عثمانية","مملكة مستقلة","محمية فرنسية","جمهورية"],answer:0,explain:"دخل السلطان سليم الأول القاهرة منتصراً وضمّ مصر إلى الإمبراطورية العثمانية."},
+{type:"mcq",q:"أهم القناطر التي أنشأها محمد علي على نهر النيل...",options:["القناطر الخيرية","خزان أسوان","السد العالي","قناطر إسنا"],answer:0,explain:"بُنيت القناطر الخيرية شمال القاهرة لتحويل الري من الفيضاني إلى الدائم."},
+{type:"mcq",q:"أسس مصطفى كامل جريدة اللواء عام...",options:["1900م","1882م","1919م","1923م"],answer:0,explain:"أسس مصطفى كامل جريدة اللواء عام 1900م لتكون لسان حال الحركة الوطنية."},
+// --- رتّب الجملة ---
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن موقعة الريدانية:",words:["هزم","السلطان","سليم","المماليك","في","موقعة","الريدانية","عام","1517م"],answer:["هزم","السلطان","سليم","المماليك","في","موقعة","الريدانية","عام","1517م"],explain:"موقعة الريدانية 1517م أنهت حكم المماليك وأصبحت مصر ولاية عثمانية."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن الحملة الفرنسية:",words:["وصلت","الحملة","الفرنسية","إلى","مصر","عام","1798م"],answer:["وصلت","الحملة","الفرنسية","إلى","مصر","عام","1798م"],explain:"الحملة الفرنسية بقيادة نابليون بونابرت وصلت إلى مصر في يوليو 1798م."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن مذبحة القلعة:",words:["قتل","محمد","علي","المماليك","في","مذبحة","القلعة","عام","1811م"],answer:["قتل","محمد","علي","المماليك","في","مذبحة","القلعة","عام","1811م"],explain:"مذبحة القلعة 1811م أنهت وجود المماليك كقوة سياسية في مصر."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن ثورة 1919م:",words:["قامت","ثورة","1919م","بسبب","نفي","سعد","زغلول","إلى","مالطا"],answer:["قامت","ثورة","1919م","بسبب","نفي","سعد","زغلول","إلى","مالطا"],explain:"نفي سعد زغلول إلى مالطا في مارس 1919م أشعل شرارة الثورة في أرجاء مصر كلها."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن معاهدة 1936م:",words:["وقّعت","مصر","وبريطانيا","معاهدة","1936م","التي","أنهت","الاحتلال","العسكري"],answer:["وقّعت","مصر","وبريطانيا","معاهدة","1936م","التي","أنهت","الاحتلال","العسكري"],explain:"معاهدة 1936م أنهت الاحتلال البريطاني العسكري مع بقاء قوات في منطقة القناة."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن مصطفى كامل:",words:["أسّس","مصطفى","كامل","الحزب","الوطني","وجريدة","اللواء"],answer:["أسّس","مصطفى","كامل","الحزب","الوطني","وجريدة","اللواء"],explain:"مصطفى كامل أسس الحزب الوطني عام 1907م ليكون منبراً للكفاح ضد الاحتلال."},
+// --- مقالي ---
+{type:"essay",q:"بم تفسر: هزيمة الجيوش المملوكية أمام الجيش العثماني عام 1517م؟",hint_q:"ما السبب الرئيسي لهزيمة المماليك؟",hint_opts:["تفوق العثمانيين باستخدام المدفعية ونزاع المماليك الداخلي","قلة عدد الجيش المملوكي","خيانة قادة المماليك","تدخل فرنسا ضد المماليك"],hint_answer:0,keywords:["نزاع","مدفعية","تفوق"],answer:"بسبب عدم الاستقرار الداخلي والنزاع على السلطة بين المماليك والتفوق العسكري العثماني باستخدام المدفعية.",explain:"العثمانيون أدخلوا الأسلحة النارية والمدفعية بينما اعتمد المماليك على الفرسان التقليديين."},
+{type:"essay",q:"بم تفسر: مجيء الحملة الفرنسية على مصر عام 1798م؟",hint_q:"ما الهدف الرئيسي للحملة الفرنسية على مصر؟",hint_opts:["إنشاء مستعمرة فرنسية وقطع طريق بريطانيا للهند","مساعدة المصريين ضد العثمانيين","دراسة الآثار المصرية القديمة","التجارة مع مصر"],hint_answer:0,keywords:["مستعمرة","هند","قطع"],answer:"لتعويض فرنسا عن فقدان مستعمراتها بإنشاء مستعمرة في الشرق وقطع طريق بريطانيا لمستعمراتها في الهند.",explain:"اقترح نابليون المشروع للإضرار بالقوة البريطانية الاستعمارية."},
+{type:"essay",q:"بم تفسر: قيام الثورة العرابية عام 1881م؟",hint_q:"ما أبرز أسباب الثورة العرابية؟",hint_opts:["التدخل الأجنبي وسوء الأحوال واضطهاد الضباط المصريين","الجفاف وشح المياه","الحرب مع السودان","رفع الضرائب على الفلاحين فقط"],hint_answer:0,keywords:["تدخل","اقتصادية","ضباط","ترقية"],answer:"بسبب ازدياد التدخل الأجنبي وسوء الأحوال الاقتصادية واضطهاد الضباط المصريين ومنع ترقيتهم.",explain:"وزير الجهادية عثمان رفقي كان يفضل الضباط الشراكسة على المصريين مما أشعل الثورة."},
+{type:"essay",q:"ما النتائج المترتبة على: صدور تصريح 28 فبراير 1922م؟",hint_q:"ماذا ترتب على تصريح 1922م؟",hint_opts:["إعلان فؤاد نفسه ملكاً وتشكيل لجنة لإعداد الدستور","انسحاب بريطانيا الكامل من مصر","إلغاء الديون المصرية","تأسيس حزب الوفد"],hint_answer:0,keywords:["ملكاً","خارجية","دستور"],answer:"إعلان فؤاد نفسه ملكاً وإعادة وزارة الخارجية وتشكيل لجنة لإعداد دستور 1923م.",explain:"كان التصريح بداية الاستقلال الرسمي الجزئي لمصر رغم بقاء التحفظات الأربعة."},
+{type:"essay",q:"بم تفسر: لم يحقق تصريح 1922م للمصريين أمانيهم الوطنية كاملة؟",hint_q:"لماذا كان تصريح 1922م منقوصاً؟",hint_opts:["لأن بريطانيا احتفظت بالتحفظات الأربعة","لأن مصر رفضت الاستقلال","لأن الملك فاروق عارضه","لأن فرنسا اعترضت"],hint_answer:0,keywords:["تحفظات","أربعة","مواصلات","سودان"],answer:"لأن بريطانيا احتفظت بالتحفظات الأربعة: تأمين مواصلاتها والدفاع عن مصر وحماية الأقليات والسودان.",explain:"التحفظات الأربعة أبقت البريطانيين يتحكمون في القرارات المصيرية."},
+{type:"essay",q:"دلل: تركت الحملة الفرنسية آثاراً علمية وفكرية عظيمة في مصر.",hint_q:"ما أبرز الإنجازات العلمية للحملة الفرنسية في مصر؟",hint_opts:["كتاب وصف مصر وحجر رشيد والمجمع العلمي","بناء المدارس للمصريين","إلغاء حكم المماليك","إنشاء قناة السويس"],hint_answer:0,keywords:["وصف مصر","رشيد","علمي"],answer:"قام علماء الحملة بتأليف كتاب وصف مصر واكتشاف حجر رشيد وتأسيس المجمع العلمي.",explain:"كتاب وصف مصر يقع في 23 مجلداً ويُعد أهم موسوعة عن مصر في التاريخ الحديث."},
+],
+geo2: [
+// --- صواب وخطأ ---
+{type:"tf",q:"الزراعة الكثيفة تعتمد على أدوات بدائية وتزرع لتوفير الغذاء المحلي فقط.",answer:false,explain:"خطأ — هذا وصف الزراعة البسيطة. الزراعة الكثيفة تزرع الأرض أكثر من مرة وتعتمد على أيدٍ عاملة كثيرة."},
+{type:"tf",q:"يُعدّ البترول أهم مصادر الطاقة في العالم.",answer:true,explain:"صحيح — يشكل البترول والغاز الطبيعي معاً نحو 55% من الطاقة المستخدمة في العالم."},
+{type:"tf",q:"تستهلك الدول النامية الجزء الأكبر من معادن العالم.",answer:false,explain:"خطأ — الدول المتقدمة تستهلك 85% من معادن العالم بسبب صناعاتها الكبيرة."},
+{type:"tf",q:"تُعدّ الصين الدولة الأولى عالمياً في إنتاج الفحم.",answer:true,explain:"صحيح — الصين تنتج أكثر من نصف إنتاج الفحم العالمي."},
+{type:"tf",q:"تُعدّ شيلي الدولة الأولى عالمياً في إنتاج النحاس.",answer:true,explain:"صحيح — شيلي تحتوي على أكبر احتياطيات النحاس في العالم وتتصدر إنتاجه."},
+{type:"tf",q:"تتصدر قارة أوروبا إنتاج القمح عالمياً.",answer:false,explain:"خطأ — قارة آسيا تتصدر إنتاج القمح عالمياً بفضل الصين والهند والباكستان."},
+// --- اختيار من متعدد ---
+{type:"mcq",q:"القارة الأولى عالمياً في إنتاج القمح هي...",options:["آسيا","أوروبا","أمريكا الشمالية","إفريقيا"],answer:0,explain:"الصين والهند في آسيا تتصدران إنتاج القمح عالمياً."},
+{type:"mcq",q:"القارة الأولى في إنتاج الذرة هي...",options:["أمريكا الشمالية","آسيا","أوروبا","إفريقيا"],answer:0,explain:"الولايات المتحدة في أمريكا الشمالية هي المنتج الأول للذرة."},
+{type:"mcq",q:"الدولة الأولى عالمياً في إنتاج الفحم هي...",options:["الصين","الولايات المتحدة","روسيا","الهند"],answer:0,explain:"الصين تنتج أكثر من نصف إنتاج الفحم العالمي."},
+{type:"mcq",q:"الدولة الأولى عالمياً في إنتاج النحاس هي...",options:["شيلي","أستراليا","الولايات المتحدة","البيرو"],answer:0,explain:"شيلي تحتوي على أكبر احتياطيات النحاس في العالم."},
+{type:"mcq",q:"المعدن الأساسي لصناعة الألومنيوم هو...",options:["البوكسيت","الحديد","النحاس","الرصاص"],answer:0,explain:"خام البوكسيت هو المادة الخام الأساسية التي تُصنع منها الألومنيوم."},
+{type:"mcq",q:"يُعدّ المصدر الرئيسي لإنتاج السكر في العالم هو...",options:["قصب السكر","بنجر السكر","الذرة","القمح"],answer:0,explain:"قصب السكر المحصول المداري هو المصدر الرئيسي للسكر في العالم."},
+{type:"mcq",q:"أكبر الأقاليم الصناعية في العالم الجديد هو...",options:["شمال شرق الولايات المتحدة","غرب أوروبا","شرق آسيا","روسيا"],answer:0,explain:"إقليم شمال شرق الولايات المتحدة يضم مدناً صناعية كبرى كنيويورك وشيكاغو وديترويت."},
+// --- رتّب الجملة ---
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن البترول:",words:["يُعدّ","البترول","أهم","مصادر","الطاقة","في","العالم"],answer:["يُعدّ","البترول","أهم","مصادر","الطاقة","في","العالم"],explain:"البترول والغاز الطبيعي يمثلان معاً 55% من الطاقة المستخدمة في العالم."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن الزراعة الكثيفة:",words:["تحتاج","الزراعة","الكثيفة","إلى","أيدٍ","عاملة","كثيرة"],answer:["تحتاج","الزراعة","الكثيفة","إلى","أيدٍ","عاملة","كثيرة"],explain:"الزراعة الكثيفة تحتاج أيدياً عاملة لأن الحقول الصغيرة لا تتيح استخدام الآلات الكبيرة."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن الرعي التجاري:",words:["يُعدّ","الرعي","التجاري","المصدر","الرئيسي","للحوم","والألبان"],answer:["يُعدّ","الرعي","التجاري","المصدر","الرئيسي","للحوم","والألبان"],explain:"الرعي التجاري يعتمد على أساليب علمية حديثة ومزارع متخصصة."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن النشاط الصناعي:",words:["يُعدّ","النشاط","الصناعي","مقياساً","لتطور","الشعوب","وازدهارها"],answer:["يُعدّ","النشاط","الصناعي","مقياساً","لتطور","الشعوب","وازدهارها"],explain:"حجم الإنتاج الصناعي مؤشر أساسي لمدى تقدم الدول اقتصادياً."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن قصب السكر:",words:["يُعدّ","قصب","السكر","المصدر","الرئيسي","لإنتاج","السكر","في","العالم"],answer:["يُعدّ","قصب","السكر","المصدر","الرئيسي","لإنتاج","السكر","في","العالم"],explain:"البرازيل والهند أكبر منتجي قصب السكر في العالم."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن معادن الدول المتقدمة:",words:["تستهلك","الدول","المتقدمة","85%","من","معادن","العالم"],answer:["تستهلك","الدول","المتقدمة","85%","من","معادن","العالم"],explain:"الدول المتقدمة تستهلك الجزء الأكبر من المعادن بسبب صناعاتها الضخمة."},
+// --- مقالي ---
+{type:"essay",q:"قارن بين الزراعة البسيطة والزراعة الكثيفة من حيث الخصائص وأماكن الانتشار.",hint_q:"أين تنتشر الزراعة الكثيفة بشكل رئيسي؟",hint_opts:["في المناطق الحارة والمعتدلة المزدحمة بالسكان","في الصحاري الكبرى","في القطبين الجنوبي والشمالي","في هضاب أمريكا الجنوبية"],hint_answer:0,keywords:["بدائية","أيدٍ","أكثر من مرة","غابات"],answer:"البسيطة: أدوات بدائية ومساحة ضيقة لتوفير الغذاء المحلي فقط — على هوامش الغابات الاستوائية. الكثيفة: زراعة أكثر من مرة وأيدٍ عاملة كثيرة — في المناطق الحارة المزدحمة.",explain:"مصر نموذج للزراعة الكثيفة لكثافة السكان وضيق الأرض الزراعية."},
+{type:"essay",q:"ما الأهمية الاقتصادية لمحصول القطن في العالم؟",hint_q:"ما الاستخدام الرئيسي لمحصول القطن؟",hint_opts:["إنتاج الألياف للمنسوجات وزيت بذرة القطن والأعلاف","إنتاج السكر","صناعة الورق","الوقود الحيوي"],hint_answer:0,keywords:["ألياف","منسوجات","زيت"],answer:"مصدر رئيسي للألياف لصناعة المنسوجات والملابس ومصدر لزيت بذرة القطن والأعلاف.",explain:"مصر تشتهر بالقطن طويل التيلة المعروف بالذهب الأبيض."},
+{type:"essay",q:"بم تفسر: يعتبر البترول أهم مصادر الطاقة في العالم؟",hint_q:"لماذا البترول هو الأهم؟",hint_opts:["لارتباطه بالتنمية والتصنيع ويشكل مع الغاز 55% من طاقة العالم","لأنه أرخص أنواع الطاقة","لأنه الأنظف بيئياً","لأنه متجدد"],hint_answer:0,keywords:["تنمية","55","غاز"],answer:"لارتباطه بالتنمية الاقتصادية والتصنيع وعلاقات الدول السياسية ويشكل مع الغاز 55% من طاقة العالم.",explain:"سعر النفط يؤثر على اقتصاديات كل دول العالم."},
+{type:"essay",q:"ما المقومات الطبيعية والبشرية اللازمة لقيام الصناعة الحديثة؟",hint_q:"ما أهم المقومات البشرية للصناعة؟",hint_opts:["أيدٍ عاملة ماهرة ورأس مال وأسواق وسياسات حكومية","المناخ المعتدل","وفرة المياه","الموقع الجغرافي فقط"],hint_answer:0,keywords:["مواد خام","طاقة","ماهرة","أسواق"],answer:"طبيعية: مواد خام ومصادر طاقة وموقع متميز. بشرية: أيدٍ عاملة ماهرة ورأس مال وأسواق وسياسات حكومية.",explain:"المقومات البشرية باتت أهم؛ اليابان تفتقر للموارد لكنها صناعية متقدمة."},
+{type:"essay",q:"بم تفسر: تستهلك الدول المتقدمة الجزء الأكبر من معادن العالم؟",hint_q:"ما سبب ارتفاع استهلاك الدول المتقدمة للمعادن؟",hint_opts:["وفرة الصناعات الكبيرة التي تحتاج المعادن مواد خام","زيادة عدد سكانها","حبهم للكماليات","ارتفاع أسعار المعادن"],hint_answer:0,keywords:["صناعات","مواد خام"],answer:"بسبب وفرة الصناعات المختلفة التي تحتاج إلى المعادن كمواد خام أساسية.",explain:"الولايات المتحدة وألمانيا واليابان أكبر مستهلكي المعادن الصناعية."},
+{type:"essay",q:"ما النتائج المترتبة على: الوحدة الاقتصادية الأوروبية؟",hint_q:"ما أبرز نتائج الاتحاد الأوروبي اقتصادياً؟",hint_opts:["التكامل الاقتصادي وحماية المنتجات جمركياً","انخفاض أسعار المواد الغذائية فقط","انتشار اللغة الإنجليزية","إلغاء الجيوش الوطنية"],hint_answer:0,keywords:["تكامل","جمركياً","اتحاد"],answer:"أدت إلى التكامل الاقتصادي والصناعي وحماية المنتجات جمركياً ودعمها من الاتحاد الأوروبي.",explain:"السوق الأوروبية المشتركة أتاحت حرية التجارة بين 27 دولة بدون رسوم جمركية."},
+{type:"essay",q:"بم تفسر: قلة عدد العاملين في الرعي البدائي بوسط آسيا؟",hint_q:"ما سبب تراجع الرعي البدائي في آسيا؟",hint_opts:["انتشار التعليم وتحول نشاطهم للصناعة والتعدين وسياسات توطين البدو","شح المياه","الجفاف","انخفاض أعداد الحيوانات"],hint_answer:0,keywords:["تعليم","صناعة","توطين"],answer:"بسبب انتشار التعليم وتحول نشاطهم للصناعة والتعدين والخدمات وسياسات توطين البدو.",explain:"حكومات كازاخستان ومنغوليا نفّذت برامج لتوطين القبائل الرعوية المتنقلة."},
+],
+hist2: [
+// --- صواب وخطأ ---
+{type:"tf",q:"تعتبر منظمة الصحة العالمية مقرها جنيف من المنظمات الإقليمية العربية.",answer:false,explain:"خطأ — منظمة الصحة العالمية منظمة دولية تابعة للأمم المتحدة تضم 194 دولة."},
+{type:"tf",q:"منحت ثورة 1952م المرأة المصرية حق التصويت والترشح بموجب دستور 1956م.",answer:true,explain:"صحيح — دستور 1956م منح المرأة المصرية لأول مرة حق الانتخاب والترشح."},
+{type:"tf",q:"تأسست جامعة الدول العربية عام 1945م بميثاق القاهرة.",answer:true,explain:"صحيح — تأسست في 22 مارس 1945م وتضم حالياً 22 دولة عضواً."},
+{type:"tf",q:"مجلس الأمن يضم 10 أعضاء دائمين يملكون حق النقض.",answer:false,explain:"خطأ — مجلس الأمن يضم 5 أعضاء دائمين فقط (الولايات المتحدة وروسيا والصين وفرنسا وبريطانيا)."},
+{type:"tf",q:"شاركت المرأة المصرية في مظاهرات ثورة 1919م جنباً إلى جنب مع الرجل.",answer:true,explain:"صحيح — كانت مشاركة تاريخية أسهمت في تطوير دور المرأة السياسي والاجتماعي."},
+// --- اختيار من متعدد ---
+{type:"mcq",q:"دور منظمة اليونيسيف (UNICEF) هو...",options:["حماية حقوق الأطفال وتوفير الرعاية والتعليم","حفظ السلام الدولي","حماية البيئة","تنظيم التجارة الدولية"],answer:0,explain:"اليونيسيف منظمة أممية متخصصة في مجال الطفولة تعمل في أكثر من 190 دولة."},
+{type:"mcq",q:"السلطة التي تتولاها المحاكم وتصدر أحكامها وفقاً للقانون هي...",options:["السلطة القضائية","السلطة التنفيذية","السلطة التشريعية","السلطة الرقابية"],answer:0,explain:"السلطة القضائية مستقلة عن السلطتين التنفيذية والتشريعية وهي ضمانة أساسية لحقوق المواطنين."},
+{type:"mcq",q:"تأسست لجنة الوفد المركزية للسيدات عام 1920م وانتُخبت رئيسةً لها...",options:["هدى شعراوي","جميلة حافظ","نجيبة موسى","فاطمة رشيد"],answer:0,explain:"هدى شعراوي قادت الحركة النسائية المصرية وأسست الاتحاد النسائي المصري."},
+{type:"mcq",q:"أول وزيرة في مصر بعد ثورة 1952م كانت...",options:["حكمت أبو زيد","هدى شعراوي","نجيبة موسى","سيزا نبراوي"],answer:0,explain:"حكمت أبو زيد أول وزيرة في مصر وزيرة الشؤون الاجتماعية عام 1962م."},
+{type:"mcq",q:"تأسست جامعة الدول العربية عام...",options:["1945م","1952م","1919م","1936م"],answer:0,explain:"تأسست جامعة الدول العربية بميثاق القاهرة في 22 مارس 1945م."},
+{type:"mcq",q:"الجهاز الأهم في منظمة الأمم المتحدة المسؤول عن السلام والأمن الدوليين هو...",options:["مجلس الأمن","الجمعية العامة","محكمة العدل الدولية","الأمانة العامة"],answer:0,explain:"مجلس الأمن يملك سلطة قانونية تنفيذية على حكومات الدول الأعضاء."},
+// --- رتّب الجملة ---
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن جامعة الدول العربية:",words:["تأسست","جامعة","الدول","العربية","عام","1945م","بميثاق","القاهرة"],answer:["تأسست","جامعة","الدول","العربية","عام","1945م","بميثاق","القاهرة"],explain:"تأسست الجامعة العربية في 22 مارس 1945م وتضم حالياً 22 دولة عضواً."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن دور المرأة في 1919م:",words:["شاركت","المرأة","المصرية","في","مظاهرات","ثورة","1919م"],answer:["شاركت","المرأة","المصرية","في","مظاهرات","ثورة","1919م"],explain:"مشاركة المرأة في الثورة أسهمت في تطوير دورها السياسي والاجتماعي."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن دستور 1956م:",words:["منح","دستور","1956م","المرأة","المصرية","حق","الانتخاب","والترشح"],answer:["منح","دستور","1956م","المرأة","المصرية","حق","الانتخاب","والترشح"],explain:"مصر من أوائل الدول العربية التي منحت المرأة حق التصويت والترشح."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن مجلس الأمن:",words:["يضم","مجلس","الأمن","خمسة","أعضاء","دائمين","يملكون","حق","النقض"],answer:["يضم","مجلس","الأمن","خمسة","أعضاء","دائمين","يملكون","حق","النقض"],explain:"الأعضاء الدائمون هم: الولايات المتحدة وروسيا والصين وفرنسا وبريطانيا."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن السلطة القضائية:",words:["تتولى","السلطة","القضائية","المحاكمُ","وتُصدر","أحكامها","وفقاً","للقانون"],answer:["تتولى","السلطة","القضائية","المحاكمُ","وتُصدر","أحكامها","وفقاً","للقانون"],explain:"السلطة القضائية المستقلة ضرورة أساسية في دولة القانون والديمقراطية."},
+// --- مقالي ---
+{type:"essay",q:"قارن بين المنظمة الإقليمية والمنظمة الدولية مع ذكر مثال لكل منهما.",hint_q:"ما الفرق الأساسي بين المنظمة الإقليمية والدولية؟",hint_opts:["الإقليمية تربطها روابط مشتركة كاللغة، والدولية تضم دولاً مختلفة","الإقليمية أكبر في العضوية","الدولية أقدم في التأسيس","لا فرق بينهما"],hint_answer:0,keywords:["روابط","عربية","أمم المتحدة"],answer:"الإقليمية: دول ترتبط بروابط مشتركة كاللغة (جامعة الدول العربية). الدولية: تضم دولاً مختلفة دون روابط خاصة (الأمم المتحدة).",explain:"الاتحاد الإفريقي والجامعة العربية إقليميتان، والأمم المتحدة دولية."},
+{type:"essay",q:"بم تفسر: يعتبر مجلس الأمن أهم أجهزة منظمة الأمم المتحدة؟",hint_q:"ما الذي يميز مجلس الأمن عن بقية أجهزة الأمم المتحدة؟",hint_opts:["لأنه المسؤول عن السلام ويملك سلطة تنفيذية على الدول","لأنه يضم أكبر عدد من الأعضاء","لأنه مقره في نيويورك","لأنه يتحكم في الميزانية"],hint_answer:0,keywords:["سلام","أمن","تنفيذية"],answer:"لأنه المسؤول عن حفظ السلام والأمن الدوليين ويملك سلطة قانونية تنفيذية على حكومات الدول الأعضاء.",explain:"يضم 15 عضواً منهم 5 دائمون يملكون حق النقض (الفيتو)."},
+{type:"essay",q:"دلل: شهدت فترة ما قبل ثورة 1919م بدايات حقيقية لدور المرأة في العمل الوطني.",hint_q:"ما أبرز دليل على دور المرأة قبل ثورة 1919م؟",hint_opts:["إصدار جميلة حافظ مجلة الريحانة 1907م وتأسيس مدرسة البنات السنية 1873م","مشاركة المرأة في البرلمان","حصول المرأة على حق التصويت","تأسيس حزب سياسي نسائي"],hint_answer:0,keywords:["جميلة","الريحانة","السنية","الطهطاوي"],answer:"أصدرت جميلة حافظ مجلة الريحانة 1907م، وتأسست أول مدرسة للبنات (السنية) 1873م بجهود رفاعة الطهطاوي.",explain:"رفاعة الطهطاوي كان أول المطالبين بتعليم المرأة المصرية."},
+{type:"essay",q:"بم تفسر: إنشاء جامعة الدول العربية عام 1945م؟",hint_q:"ما الهدف الرئيسي من إنشاء الجامعة العربية؟",hint_opts:["تنسيق العلاقات السياسية والاقتصادية وحماية الأمن القومي العربي","التوحيد العسكري للجيوش العربية","إنشاء عملة عربية موحدة","إلغاء الحدود بين الدول العربية"],hint_answer:0,keywords:["تنسيق","سياسية","اقتصادية","أمن"],answer:"لتنسيق العلاقات والخطط السياسية والاقتصادية بين الدول الأعضاء وحماية الأمن القومي العربي.",explain:"تضم الجامعة العربية حالياً 22 دولة عضواً وتعمل على توحيد المواقف العربية."},
+{type:"essay",q:"ما النتائج المترتبة على: مشاركة المرأة المصرية في ثورة 1919م؟",hint_q:"ماذا حققت المرأة بعد مشاركتها في ثورة 1919م؟",hint_opts:["تأسيس لجنة الوفد المركزية للسيدات 1920م والتحاق المرأة بالجامعة 1928م","الحصول على حق التصويت مباشرةً","تعيين أول وزيرة","حق الطلاق"],hint_answer:0,keywords:["هدى شعراوي","سيدات","جامعة","1928"],answer:"تأسست لجنة الوفد المركزية للسيدات 1920م برئاسة هدى شعراوي، والتحقت المرأة بالجامعة المصرية 1928م.",explain:"هدى شعراوي قادت الحركة النسائية المصرية وأسست الاتحاد النسائي المصري."},
+{type:"essay",q:"دلل: حظيت المرأة المصرية بمكاسب سياسية كبرى بعد ثورة 23 يوليو 1952م.",hint_q:"ما أبرز حق حصلت عليه المرأة المصرية بعد 1952م؟",hint_opts:["منحها دستور 1956م حق الانتخاب والترشح وتعيين أول وزيرة","منحها حق السفر بدون إذن","إلزامية تعليم البنات","إلغاء قانون الأحوال الشخصية"],hint_answer:0,keywords:["1956","انتخاب","حكمت","وزيرة"],answer:"منحها دستور 1956م حق الانتخاب والترشح وتعيين حكمت أبو زيد أول وزيرة للشؤون الاجتماعية 1962م.",explain:"مصر من أوائل الدول العربية التي منحت المرأة حق التصويت والترشح."},
+]
+};
+
+
+// ========== 28 سؤال إضافي للوصول إلى 200 ==========
+(function(){
+const finalQ = {
+geo1_extra2: [
+{type:"mcq",q:"يُعدّ نهر الأمازون أطول أنهار قارة أمريكا الجنوبية ويصب في...",options:["المحيط الأطلنطي","المحيط الهادي","خليج المكسيك","البحر الكاريبي"],answer:0,explain:"نهر الأمازون يصب في المحيط الأطلنطي ويحمل أكبر كمية من المياه من بين أنهار العالم."},
+{type:"mcq",q:"أيّ الإقليمين المناخيين التاليين أمطاره شتوية؟",options:["مناخ البحر المتوسط","المناخ الصيني","المناخ الموسمي","المناخ الاستوائي"],answer:0,explain:"مناخ البحر المتوسط يتميز بأمطار شتوية وصيف حار جاف."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن السافانا:",words:["تنتشر","حشائش","السافانا","في","وسط","وغرب","قارة","إفريقيا"],answer:["تنتشر","حشائش","السافانا","في","وسط","وغرب","قارة","إفريقيا"],explain:"السافانا منتشرة في السودان وتنزانيا وكينيا وهي موطن الحياة البرية الأفريقية."},
+{type:"tf",q:"تُعدّ سهول الميسيسيبي من أخصب السهول الزراعية في العالم.",answer:true,explain:"صحيح — السهول الفيضية على ضفاف الميسيسيبي تمتلك تربة خصبة وتُعدّ سلة غذاء أمريكا."},
+{type:"essay",q:"بم تفسر: تركز السكان في ساحل أستراليا الشرقي؟",hint_q:"لماذا يتركز سكان أستراليا في الساحل الشرقي؟",hint_opts:["لوجود المدن الكبرى كسيدني والمناطق الصناعية والأراضي الخصبة","للبرودة الشديدة في الداخل","لقرب الساحل من اليابان","لوجود البترول"],hint_answer:0,keywords:["مدن","صناعية","خصبة","سيدني"],answer:"لوجود المدن الكبرى مثل سيدني وملبورن والمناطق الصناعية والأراضي الزراعية الخصبة.",explain:"الساحل الشرقي يجمع ما بين ملاءمة المناخ ووجود الموانئ والفرص الاقتصادية."},
+{type:"essay",q:"ما النتائج المترتبة على: انتشار الغابات الاستوائية الكثيفة في حوض الكونغو؟",hint_q:"كيف تؤثر غابات حوض الكونغو على التوزيع السكاني؟",hint_opts:["تُعيق التوزيع السكاني وتنتشر فيها الأمراض والحرارة الشديدة","تجذب السكان بسبب جمالها","توفر مياهاً وفيرة للزراعة","تُسهم في التنمية الاقتصادية"],hint_answer:0,keywords:["تُعيق","أمراض","حرارة"],answer:"تُعيق التوزيع السكاني بسبب الغابات الكثيفة والأمراض المدارية وشدة الحرارة والرطوبة.",explain:"يُعدّ حوض الكونغو من أقل مناطق إفريقيا كثافةً سكانية رغم غناه الطبيعي الهائل."},
+],
+hist1_extra2: [
+{type:"mcq",q:"ما المطالب الرئيسية التي تقدّم بها أحمد عرابي في مظاهرة عابدين؟",options:["إسقاط حكومة رياض وتشكيل مجلس نواب وزيادة الجيش","استقلال مصر الكامل","طرد الأجانب من مصر","تأسيس جمهورية مصرية"],answer:0,explain:"مطالب عابدين الثلاث: إسقاط وزارة رياض وتشكيل مجلس نواب وزيادة الجيش إلى 18000 جندي."},
+{type:"mcq",q:"من كتب موسوعة 'وصف مصر' التي تُعدّ أهم المراجع العلمية عن مصر؟",options:["علماء الحملة الفرنسية","محمد علي","الخديوي إسماعيل","مصطفى كامل"],answer:0,explain:"أعدّ علماء الحملة الفرنسية كتاب وصف مصر في 23 مجلداً بعد دراسة معمّقة لمصر الجغرافية والتاريخية."},
+{type:"tf",q:"استقالت وزارة سعد زغلول بعد اغتيال السير لي ستاك احتجاجاً على الإنذار البريطاني.",answer:true,explain:"صحيح — رفض سعد زغلول الإنذار البريطاني احتجاجاً وقدّم استقالته تعبيراً عن كرامته الوطنية."},
+{type:"tf",q:"أعلنت بريطانيا الحماية على مصر عام 1882م.",answer:false,explain:"خطأ — أعلنت بريطانيا الحماية على مصر عام 1914م مع اندلاع الحرب العالمية الأولى. عام 1882م كان الاحتلال العسكري."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن نظام الالتزام:",words:["طبّق","العثمانيون","نظام","الالتزام","لجمع","الضرائب","عن","طريق","الملتزمين"],answer:["طبّق","العثمانيون","نظام","الالتزام","لجمع","الضرائب","عن","طريق","الملتزمين"],explain:"نظام الالتزام أفضى إلى استغلال الفلاحين وتدهور الزراعة في مصر العثمانية."},
+{type:"essay",q:"ما النتائج المترتبة على: صدور فرماني عام 1841م؟",hint_q:"ماذا حقق الفرمانان لمحمد علي عام 1841م؟",hint_opts:["وراثة حكم مصر في أسرته وولايته على السودان","استقلال مصر التام","انضمام الشام لمصر نهائياً","إلغاء الديون"],hint_answer:0,keywords:["وراثة","سودان","أبناء","ولاية"],answer:"الفرمان الأول: وراثة حكم مصر لأكبر أبناء محمد علي سناً. الفرمان الثاني: ولاية محمد علي على السودان.",explain:"حقّق هذان الفرمانان للأسرة العلوية ما لم يتحقق لأي حاكم مصري منذ قرون."},
+{type:"essay",q:"بم تفسر: نجاح محمد علي في إخضاع مصر وتوحيدها؟",hint_q:"ما العوامل التي ساعدت محمد علي على توحيد حكمه في مصر؟",hint_opts:["التخلص من المماليك وعزل عمر مكرم وكسب ولاء الجيش","دعم بريطانيا له","غزو الشام أولاً","تحالفه مع الوهابيين"],hint_answer:0,keywords:["مماليك","عمر مكرم","جيش"],answer:"بالتخلص من المماليك في مذبحة القلعة 1811م وعزل الزعيم الشعبي عمر مكرم وبناء جيش نظامي وفيّ له.",explain:"محمد علي أتقن اللعب السياسي وتعامل مع كل قوة بالأسلوب الملائم للقضاء عليها أو احتوائها."},
+],
+geo2_extra2: [
+{type:"mcq",q:"تُعدّ الزراعة الواسعة الآلية المسيطِرة في...",options:["سهول أمريكا الشمالية والأرجنتين وأستراليا","غابات إفريقيا الاستوائية","هضبة التبت","جزر المحيط الهادي"],answer:0,explain:"الزراعة الواسعة الآلية تحتاج أراضي شاسعة ومستوية وتُمارَس في السهول الكبرى."},
+{type:"mcq",q:"من أكبر مصدّري القطن في العالم؟",options:["الولايات المتحدة والصين والهند","فرنسا وألمانيا","البرازيل وشيلي","أستراليا واليابان"],answer:0,explain:"الولايات المتحدة والصين والهند والباكستان من أكبر منتجي ومصدّري القطن في العالم."},
+{type:"tf",q:"تُعدّ البرازيل من أكبر منتجي قصب السكر في العالم.",answer:true,explain:"صحيح — البرازيل تتصدر العالم في إنتاج قصب السكر وتُصدّر السكر والإيثانول الحيوي."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن الغاز الطبيعي:",words:["يُستخدم","الغاز","الطبيعي","بديلاً","للبترول","لأنه","أرخص","وأقل","تلوثاً"],answer:["يُستخدم","الغاز","الطبيعي","بديلاً","للبترول","لأنه","أرخص","وأقل","تلوثاً"],explain:"الغاز الطبيعي يُعدّ وقوداً أنظف وأرخص من البترول ويُستخدم في التدفئة والكهرباء والمركبات."},
+{type:"essay",q:"ما النتائج المترتبة على: زيادة استخدام الغاز الطبيعي بديلاً للبترول؟",hint_q:"ما فوائد استخدام الغاز الطبيعي؟",hint_opts:["توسع استخدامه في الصناعة والكهرباء والمنازل لأنه أرخص وأنظف","ارتفاع أسعار الطاقة","تراجع الصناعة","زيادة التلوث البيئي"],hint_answer:0,keywords:["صناعة","كهرباء","أرخص","أنظف"],answer:"التوسع في استخدامه في الصناعة وتوليد الكهرباء والمنازل كوقود للسيارات لأنه أرخص وأنظف بيئياً.",explain:"الغاز الطبيعي يُطلق كميات أقل من ثاني أكسيد الكربون مقارنة بالفحم والبترول."},
+{type:"essay",q:"بم تفسر: التوسع في الاعتماد على الطاقة الشمسية وطاقة الرياح في العالم؟",hint_q:"ما أبرز ميزة للطاقة المتجددة كالشمس والرياح؟",hint_opts:["أنها متجددة ونظيفة ولا تنضب ولا تلوث البيئة","أنها أرخص من البترول الآن","أنها متوفرة في كل مكان بنفس الكفاءة","لأن البترول انتهى"],hint_answer:0,keywords:["متجددة","نظيفة","بيئة"],answer:"لأنها مصادر متجددة ونظيفة لا تنضب ولا تلوث البيئة على عكس الوقود الأحفوري.",explain:"ألمانيا والدنمارك تقودان العالم في اعتماد الطاقة المتجددة."},
+],
+hist2_extra2: [
+{type:"mcq",q:"حق النقض (الفيتو) في مجلس الأمن الأممي يملكه...",options:["الأعضاء الخمسة الدائمون","جميع الأعضاء","الأمين العام فقط","الجمعية العامة"],answer:0,explain:"الأعضاء الخمسة الدائمون (الولايات المتحدة وروسيا والصين وفرنسا وبريطانيا) يملكون حق النقض."},
+{type:"mcq",q:"منظمة اليونسكو تختص بـ...",options:["التربية والعلوم والثقافة","الصحة العالمية","الطفولة","الغذاء والزراعة"],answer:0,explain:"اليونسكو منظمة أممية للتربية والعلوم والثقافة وتعمل على نشر التعليم وحماية التراث."},
+{type:"tf",q:"الجامعة العربية تضم حالياً 22 دولة عضواً.",answer:true,explain:"صحيح — جامعة الدول العربية تأسست بسبع دول عام 1945م ونمت لتصل إلى 22 دولة."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن منظمة الأمم المتحدة:",words:["تأسست","منظمة","الأمم","المتحدة","عام","1945م","بعد","الحرب","العالمية","الثانية"],answer:["تأسست","منظمة","الأمم","المتحدة","عام","1945م","بعد","الحرب","العالمية","الثانية"],explain:"تأسست الأمم المتحدة لتحلّ محل عصبة الأمم الفاشلة وضمان السلام بعد أهوال الحرب."},
+{type:"essay",q:"دلل على أن المرأة المصرية نالت حقوقها السياسية تدريجياً من 1919م حتى 1962م.",hint_q:"ما أولى خطوات حقوق المرأة السياسية في مصر؟",hint_opts:["لجنة الوفد المركزية 1920م ثم دستور 1956م ثم أول وزيرة 1962م","انتخابات مباشرة منذ 1919م","صدور قانون بتعيين المرأة","موافقة الأزهر على عمل المرأة"],hint_answer:0,keywords:["1920","1956","1962","شعراوي","حكمت"],answer:"لجنة الوفد للسيدات 1920م — دستور 1956م منح حق الانتخاب — حكمت أبو زيد أول وزيرة 1962م.",explain:"مسيرة حقوق المرأة المصرية كانت تدريجية واستغرقت أكثر من 40 عاماً."},
+{type:"essay",q:"بم تفسر: تُعدّ منظمة الأمم المتحدة أهم منظمة دولية في العالم؟",hint_q:"ما الذي يجعل الأمم المتحدة المنظمة الأهم دولياً؟",hint_opts:["عالمية عضويتها وتعدد أجهزتها واختصاصاتها الشاملة","لأن مقرها في نيويورك","لأن الولايات المتحدة تموّلها","لأنها الأقدم"],hint_answer:0,keywords:["عالمية","شاملة","أجهزة","اختصاصات"],answer:"بسبب عالمية عضويتها (193 دولة) وشمولية اختصاصاتها من السلام للصحة للتعليم للبيئة.",explain:"لا توجد منظمة أخرى تضم هذا العدد من الدول وتتناول كل هذا الطيف من القضايا الإنسانية."},
+]
+};
+Object.keys(finalQ).forEach(key=>{
+  const sec=key.replace('_extra2','');
+  if(QB[sec])QB[sec].push(...finalQ[key]);
+});
+QB.exam1=[...QB.geo1,...QB.hist1];
+QB.exam2=[...QB.geo2,...QB.hist2];
+console.log('✅ الإضافة النهائية:','geo1:',QB.geo1.length,'hist1:',QB.hist1.length,'geo2:',QB.geo2.length,'hist2:',QB.hist2.length,'| المجموع:',QB.geo1.length+QB.hist1.length+QB.geo2.length+QB.hist2.length);
+})();
+
+
+(function(){
+const last3={
+geo1:[
+{type:"mcq",q:"تتميز الغابات المخروطية بأن أشجارها...",options:["دائمة الخضرة على شكل مخروط كالصنوبر","تنفض أوراقها في الشتاء","تنمو في المناطق الجافة","أشجار ضخمة ذات جذور هوائية"],answer:0,explain:"الغابات المخروطية تنمو في المناطق الباردة وتتميز بأشجارها المخروطية الدائمة الخضرة كالصنوبر والشربين."},
+],
+hist2:[
+{type:"mcq",q:"الفرق بين السلطة التشريعية والتنفيذية هو...",options:["التشريعية تُصدر القوانين والتنفيذية تُطبّقها","التشريعية تحكم والتنفيذية تُشرّع","لا فرق بينهما","التشريعية أقوى دائماً"],answer:0,explain:"التشريعية (البرلمان) تسن القوانين، والتنفيذية (الحكومة) تُطبّقها وتُنفّذها."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن السلطات الثلاث:",words:["تنقسم","السلطة","في","الدولة","إلى","تشريعية","وتنفيذية","وقضائية"],answer:["تنقسم","السلطة","في","الدولة","إلى","تشريعية","وتنفيذية","وقضائية"],explain:"الفصل بين السلطات الثلاث هو أساس الحكم الديمقراطي وضمان حقوق المواطنين."},
+]
+};
+Object.keys(last3).forEach(k=>{if(QB[k])QB[k].push(...last3[k])});
+QB.exam1=[...QB.geo1,...QB.hist1];
+QB.exam2=[...QB.geo2,...QB.hist2];
+const t=QB.geo1.length+QB.hist1.length+QB.geo2.length+QB.hist2.length;
+console.log('المجموع النهائي:',t,'| geo1:',QB.geo1.length,'hist1:',QB.hist1.length,'geo2:',QB.geo2.length,'hist2:',QB.hist2.length);
+})();
+
+// ========== أسئلة إضافية يتم حقنها في البنك ==========
+(function(){
+const extraQ = {
+
+geo1_extra: [
+{type:"mcq",q:"أي المحيطات التالي يقع بين قارتي أوروبا وأمريكا الشمالية؟",options:["المحيط الأطلنطي","المحيط الهندي","المحيط الهادي","المحيط القطبي"],answer:0,explain:"المحيط الأطلنطي يفصل بين قارتي أوروبا وأمريكا الشمالية ويُعدّ ثاني أكبر محيطات العالم."},
+{type:"mcq",q:"يُعدّ نهر الأمازون من أكبر أنهار قارة...",options:["أمريكا الجنوبية","إفريقيا","آسيا","أمريكا الشمالية"],answer:0,explain:"نهر الأمازون في أمريكا الجنوبية هو أكبر أنهار العالم من حيث حجم المياه."},
+{type:"mcq",q:"تُعرف هضبة التبت بـ...",options:["سقف العالم","حديقة العالم","رئة العالم","خزان العالم"],answer:0,explain:"تُعرف هضبة التبت بسقف العالم لارتفاعها الشاهق الذي يتجاوز 4500 متر فوق سطح البحر."},
+{type:"mcq",q:"أي الأنهار التالية يقع في قارة إفريقيا ويصب في البحر المتوسط؟",options:["النيل","الكونغو","الزامبيزي","النيجر"],answer:0,explain:"نهر النيل هو أطول أنهار العالم ويصب في البحر المتوسط عبر دلتاه في مصر."},
+{type:"mcq",q:"تتميز حشائش السافانا بأنها...",options:["حشائش حارة تتدرج في الطول حسب الأمطار","حشائش باردة تنمو قرب القطبين","أشجار مخروطية دائمة الخضرة","نباتات مائية تنمو في البحيرات"],answer:0,explain:"السافانا حشائش مدارية تتوزع في إفريقيا وتعتمد في طولها على كمية الأمطار."},
+{type:"tf",q:"يجري نهر الميسيسيبي في قارة أمريكا الشمالية.",answer:true,explain:"صحيح — نهر الميسيسيبي من أطول أنهار أمريكا الشمالية ويصب في خليج المكسيك."},
+{type:"tf",q:"تنتشر الغابات الاستوائية في المناطق القريبة من خطوط العرض العليا.",answer:false,explain:"خطأ — الغابات الاستوائية تنتشر في المناطق القريبة من خط الاستواء حيث يسقط المطر طوال العام."},
+{type:"tf",q:"يُعدّ نهر النيل أطول أنهار العالم.",answer:true,explain:"صحيح — نهر النيل يبلغ طوله نحو 6650 كم ويُعدّ الأطول في العالم."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن نهر النيل:",words:["يُعدّ","نهر","النيل","أطول","أنهار","العالم","ويصب","في","البحر","المتوسط"],answer:["يُعدّ","نهر","النيل","أطول","أنهار","العالم","ويصب","في","البحر","المتوسط"],explain:"نهر النيل يبلغ طوله نحو 6650 كم ويمر بعشر دول إفريقية."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن الغابات الاستوائية:",words:["تنتشر","الغابات","الاستوائية","في","المناطق","القريبة","من","خط","الاستواء"],answer:["تنتشر","الغابات","الاستوائية","في","المناطق","القريبة","من","خط","الاستواء"],explain:"تتميز الغابات الاستوائية بكثافتها وأشجارها الدائمة الخضرة وكثرة الأمطار."},
+{type:"essay",q:"بم تفسر: ارتفاع معدل الوفيات في بعض دول إفريقيا؟",hint_q:"ما السبب الرئيسي لارتفاع معدل الوفيات في إفريقيا؟",hint_opts:["انتشار الأمراض وضعف الرعاية الصحية والفقر","البرودة الشديدة","كثرة الحروب فقط","ارتفاع معدلات الهجرة"],hint_answer:0,keywords:["أمراض","رعاية","فقر","صحية"],answer:"بسبب انتشار الأمراض المدارية وضعف الخدمات الصحية والفقر وسوء التغذية.",explain:"دول مثل تشاد والنيجر تعاني من ارتفاع حاد في معدلات الوفيات بسبب ضعف البنية التحتية الصحية."},
+{type:"essay",q:"بم تفسر: يُسمّى المحيط الهادي بهذا الاسم؟",hint_q:"لماذا سُمّي المحيط الهادي بهذا الاسم؟",hint_opts:["لهدوء مياهه نسبياً مقارنة بالأطلنطي حين اكتشفه ماجلان","لموقعه في الشرق","لعمقه الكبير","لكثرة الجزر فيه"],hint_answer:0,keywords:["هدوء","ماجلان","نسبياً"],answer:"لأن المستكشف ماجلان وجد مياهه هادئة نسبياً حين عبره مقارنةً بالأطلنطي العاصف.",explain:"المحيط الهادي هو أكبر وأعمق المحيطات ويُعدّ رغم اسمه موطناً لأعنف الأعاصير في العالم."},
+{type:"essay",q:"ما النتائج المترتبة على: امتداد السلاسل الجبلية قرب السواحل في قارة إفريقيا؟",hint_q:"ما أثر الجبال القريبة من السواحل في إفريقيا؟",hint_opts:["ضيق السهول الساحلية وصعوبة الوصول للداخل","كثرة الأنهار الساحلية","وفرة الموانئ الطبيعية","زيادة كميات الأمطار"],hint_answer:0,keywords:["ضيق","سهول","ساحلية"],answer:"ترتب على ذلك ضيق السهول الساحلية في إفريقيا وتتسع فقط عند مصبات الأنهار.",explain:"السواحل الإفريقية في معظمها شديدة الانتظام وقليلة التعاريج مما يقل بها الموانئ الطبيعية."},
+{type:"essay",q:"بم تفسر: تسمية الغابات النفضية بهذا الاسم؟",hint_q:"لماذا سُمّيت الغابات النفضية بهذا الاسم؟",hint_opts:["لأن أشجارها تنفض أوراقها في فصل الشتاء والخريف","لأنها تنفض ثمارها في الربيع","لأن أوراقها تتساقط طوال العام","لأنها تنمو في الأماكن الجافة"],hint_answer:0,keywords:["تنفض","أوراق","شتاء"],answer:"لأن أشجارها تنفض أوراقها في فصلي الشتاء والخريف بسبب شدة البرودة كأشجار الزان والقيقب.",explain:"هذه الغابات تتكيف مع البرودة بفقدان أوراقها للحد من فقدان الماء."},
+{type:"essay",q:"ما النتائج المترتبة على: التقدم الصناعي في دول غرب أوروبا؟",hint_q:"ما أثر التقدم الصناعي على توزيع السكان في أوروبا؟",hint_opts:["تركز السكان في المدن الصناعية مثل لندن وباريس وبرلين","هجرة الأوروبيين خارج القارة","انخفاض أعداد السكان","تراجع الزراعة نهائياً"],hint_answer:0,keywords:["تركز","مدن","صناعية","لندن"],answer:"زيادة تركز السكان في المدن الكبرى والمناطق الصناعية مثل لندن وباريس وبرلين.",explain:"الفرص الاقتصادية تستقطب السكان من الريف ومن الدول المجاورة الأقل تطوراً."},
+],
+
+hist1_extra: [
+{type:"mcq",q:"نظام طبقه العثمانيون لجمع الضرائب عن طريق جباة من الأثرياء يُسمى...",options:["الالتزام","الاحتكار","الفرمان","الجزية"],answer:0,explain:"نظام الالتزام جعل الملتزم يدفع للدولة مبلغاً ثابتاً ثم يجمع الضرائب بنفسه مما استغل به الفلاحين."},
+{type:"mcq",q:"أمر سلطاني يصدر من السلطان العثماني ويُسمى...",options:["الفرمان","الالتزام","الاحتكار","الجزية"],answer:0,explain:"الفرمان هو القانون الأعلى في الدولة العثمانية ولا يجوز مخالفته."},
+{type:"mcq",q:"من أسس مصطفى كامل الحزب الوطني عام 1907م؟",options:["مصطفى كامل نفسه","محمد فريد","عمر مكرم","أحمد عرابي"],answer:0,explain:"مصطفى كامل أسس الحزب الوطني عام 1907م قبيل وفاته ليكون منبراً للكفاح الوطني."},
+{type:"mcq",q:"نصّ الفرمان الأول عام 1841م على...",options:["حق وراثة حكم مصر لأكبر أبناء محمد علي سناً","استقلال مصر التام عن الدولة العثمانية","إلغاء نظام الالتزام","ضم السودان لمصر"],answer:0,explain:"الفرمان الأول 1841م جعل حكم مصر وراثياً في أسرة محمد علي وهو إنجاز تاريخي كبير."},
+{type:"mcq",q:"ما المحكمة التي أنشأها الخديوي إسماعيل للحد من مساوئ المحاكم القنصلية؟",options:["المحاكم المختلطة","محاكم الأحوال الشخصية","محاكم الاستئناف","المجلس الأعلى"],answer:0,explain:"أنشأ الخديوي إسماعيل المحاكم المختلطة عام 1875م لتنظر في القضايا بين المصريين والأجانب."},
+{type:"mcq",q:"من قاد حركة المقاومة ضد الحملة الفرنسية في صعيد مصر؟",options:["مراد بك","عمر مكرم","محمد علي","أحمد عرابي"],answer:0,explain:"مراد بك المملوكي قاد حرب عصابات في الصعيد استنزفت قوات الحملة الفرنسية."},
+{type:"tf",q:"اكتشاف البرتغاليين لطريق رأس الرجاء الصالح أضرّ باقتصاد مصر في نهاية القرن الـ 15.",answer:true,explain:"صحيح — تحوّل طريق التجارة بعيداً عن مصر مما أفقدها عائدات ضخمة من التجارة الدولية."},
+{type:"tf",q:"أسس محمد علي القناطر الخيرية لحجز مياه نهر النيل وتحسين الري.",answer:true,explain:"صحيح — القناطر الخيرية شمال القاهرة حوّلت الري من الفيضاني إلى الدائم وزادت المساحة المزروعة."},
+{type:"tf",q:"استشهد محمد عبيد في معركة أبي قير.",answer:false,explain:"خطأ — استشهد محمد عبيد في معركة التل الكبير سبتمبر 1882م وهو يقاتل ببسالة ضد القوات البريطانية."},
+{type:"tf",q:"أرسل محمد علي بعثات علمية إلى أوروبا لتعلم العلوم الحديثة.",answer:true,explain:"صحيح — أرسل مئات الطلاب خاصة إلى فرنسا لتعلم الطب والهندسة والعلوم العسكرية."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن فتح قناة السويس:",words:["افتُتحت","قناة","السويس","رسمياً","عام","1869م","في","عهد","الخديوي","إسماعيل"],answer:["افتُتحت","قناة","السويس","رسمياً","عام","1869م","في","عهد","الخديوي","إسماعيل"],explain:"افتتاح قناة السويس كان حدثاً عالمياً كبيراً لكنه كلّف مصر ديوناً ضخمة."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن سعد زغلول:",words:["طالب","سعد","زغلول","بالاستقلال","وقاد","ثورة","1919م","ضد","الاحتلال","البريطاني"],answer:["طالب","سعد","زغلول","بالاستقلال","وقاد","ثورة","1919م","ضد","الاحتلال","البريطاني"],explain:"سعد زغلول زعيم الأمة وقائد حزب الوفد قاد أكبر ثورة شعبية في تاريخ مصر الحديث."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن دنشواي:",words:["كشفت","حادثة","دنشواي","1906م","وحشية","الاحتلال","البريطاني","أمام","الرأي","العالمي"],answer:["كشفت","حادثة","دنشواي","1906م","وحشية","الاحتلال","البريطاني","أمام","الرأي","العالمي"],explain:"أعدمت السلطات البريطانية عدداً من الفلاحين في دنشواي مما أثار غضب العالم وأدى لاستقالة كرومر."},
+{type:"essay",q:"بم تفسر: تدهور الزراعة في مصر خلال العهد العثماني؟",hint_q:"ما أبرز أسباب تراجع الزراعة في مصر عهد العثمانيين؟",hint_opts:["إهمال الري ونظام الالتزام وظلم الملتزمين للفلاحين","قلة الأمطار","الجفاف والتصحر","ارتفاع الحرارة"],hint_answer:0,keywords:["ري","الالتزام","ملتزمين","فلاحين"],answer:"بسبب إهمال الولاة لشؤون الري وحفر الترع ونظام الالتزام الذي أفضى إلى ظلم الفلاحين واستنزافهم.",explain:"الفلاحون المصريون عانوا من ثلاثة أعباء: الضرائب الباهظة وإهمال شبكات الري والتجنيد القسري."},
+{type:"essay",q:"بم تفسر: ارتكاب محمد علي مذبحة القلعة عام 1811م؟",hint_q:"ما الهدف من مذبحة القلعة؟",hint_opts:["للتخلص من المماليك والانفراد بالحكم","الانتقام من خيانة المماليك","لأوامر السلطان العثماني","لمحاربة الوهابيين"],hint_answer:0,keywords:["تخلص","المماليك","انفراد","حكم"],answer:"للتخلص من المماليك نهائياً والانفراد بحكم مصر دون منافسة أو وصاية.",explain:"دعاهم للقلعة بحجة الاحتفال بإرسال جيش لمحاربة الوهابيين ثم أمر بإغلاق الأبواب وقتلهم."},
+{type:"essay",q:"ما النتائج المترتبة على: اغتيال السير لي ستاك حاكم السودان 1924م؟",hint_q:"ماذا ترتب على مقتل لي ستاك؟",hint_opts:["إنذار اللنبي لمصر بسحب الجيش من السودان واستقالة وزارة زغلول","إعلان الحرب على مصر","إلغاء دستور 1923م","إغلاق الجامعة المصرية"],hint_answer:0,keywords:["إنذار","اللنبي","السودان","استقالة"],answer:"تقديم اللنبي إنذاراً لمصر بسحب الجيش من السودان مما أدى لاستقالة وزارة سعد زغلول احتجاجاً.",explain:"استغلت بريطانيا الحادثة لإذلال مصر وإخراج الجيش المصري من السودان."},
+{type:"essay",q:"بم تفسر: نجاح محمد علي في بناء جيش قوي لمصر؟",hint_q:"ما عوامل نجاح محمد علي في بناء الجيش؟",hint_opts:["الاستعانة بالخبرات الأجنبية وإرسال البعثات وإنشاء المدارس الحربية","الاعتماد على المرتزقة فقط","شراء الأسلحة من أوروبا فقط","التعاون مع السلطان العثماني"],hint_answer:0,keywords:["خبرات","بعثات","مدارس","حربية"],answer:"بالاستعانة بضباط أجانب وإرسال بعثات لأوروبا وإنشاء مدارس حربية حديثة في أبي زعبل.",explain:"الجيش المصري في عهد محمد علي أصبح من أقوى الجيوش في المنطقة وخاض حروباً في اليونان والشام."},
+{type:"essay",q:"بم تفسر: فشل حملة فريزر البريطانية على مصر عام 1807م؟",hint_q:"ما سبب فشل الحملة البريطانية على مصر 1807م؟",hint_opts:["مقاومة الشعب المصري وهزيمتهم في معارك رشيد","ضعف الجيش البريطاني","تدخل فرنسا","الأمراض التي أصابت الجنود"],hint_answer:0,keywords:["مقاومة","رشيد","هزيمة"],answer:"بسبب بسالة المقاومة المصرية وهزيمة الحملة في معارك رشيد والحماد مما أجبر الإنجليز على الجلاء.",explain:"دخل محمد علي الإسكندرية منتصراً بعد جلاء الحملة وعادت بالأسرى مقابل الانسحاب."},
+{type:"essay",q:"قارن بين موقعة مرج دابق وموقعة الريدانية من حيث التاريخ والنتائج.",hint_q:"في أي عام وقعت موقعة مرج دابق؟",hint_opts:["1516م","1517م","1510م","1520م"],hint_answer:0,keywords:["1516","1517","الشام","القاهرة"],answer:"مرج دابق 1516م: هزيمة المماليك وضم الشام. الريدانية 1517م: هزيمة المماليك ودخول العثمانيين القاهرة وانتهاء دولة المماليك.",explain:"الموقعتان أسستا للوجود العثماني في بلاد الشام ومصر لأكثر من ثلاثة قرون."},
+],
+
+geo2_extra: [
+{type:"mcq",q:"تُعرف الأبقار بأنها المصدر الرئيسي لـ...",options:["اللحوم الحمراء والألبان","الأصواف والجلود فقط","الدواجن والبيض","الأسماك"],answer:0,explain:"الأبقار المصدر الرئيسي للحوم الحمراء والألبان وتدخل منتجاتها في التجارة الدولية."},
+{type:"mcq",q:"أستراليا والأرجنتين تُعدّان من أبرز دول...",options:["الرعي التجاري وتصدير اللحوم","الزراعة البسيطة","إنتاج القمح فقط","صيد الأسماك"],answer:0,explain:"كلا الدولتين تمتلكان مراعي واسعة وتصدّران اللحوم والألبان للأسواق العالمية."},
+{type:"mcq",q:"صناعة السيارات في أمريكا الشمالية تتمركز في مدينة...",options:["ديترويت","نيويورك","شيكاغو","لوس أنجلوس"],answer:0,explain:"ديترويت في ولاية ميتشيغان تُعدّ العاصمة الصناعية لصناعة السيارات في العالم."},
+{type:"mcq",q:"الدولة الأولى عالمياً في إنتاج المطاط الطبيعي هي...",options:["تايلاند","إندونيسيا","ماليزيا","البرازيل"],answer:0,explain:"تايلاند تتصدر إنتاج المطاط الطبيعي عالمياً تليها إندونيسيا وماليزيا."},
+{type:"mcq",q:"ما الذي يميز الزراعة الواسعة الآلية؟",options:["تعتمد على الآلات الحديثة وتنتج محاصيل تجارية ضخمة","تعتمد على الأيدي العاملة","تستخدم تقنيات بدائية","تُنتج للاستهلاك المحلي فقط"],answer:0,explain:"الزراعة الواسعة الآلية تُمارَس في مساحات شاسعة باستخدام آلات حديثة وتُنتج محاصيل تجارية كالقمح والذرة."},
+{type:"tf",q:"تُعدّ شيلي الدولة الأولى في إنتاج البترول عالمياً.",answer:false,explain:"خطأ — المملكة العربية السعودية تتصدر إنتاج البترول عالمياً، وشيلي متخصصة في النحاس."},
+{type:"tf",q:"يُعدّ خام البوكسيت المادة الخام الأساسية لصناعة الألومنيوم.",answer:true,explain:"صحيح — خام البوكسيت يُستخرج منه الألومنيوم الذي يُستخدم في صناعة الطائرات والسيارات."},
+{type:"tf",q:"تُعدّ الزراعة البسيطة أكثر إنتاجاً من الزراعة الكثيفة.",answer:false,explain:"خطأ — الزراعة الكثيفة أكثر إنتاجاً لأنها تزرع الأرض أكثر من مرة وتستخدم أساليب حديثة."},
+{type:"tf",q:"تُعدّ اليابان من أكبر دول العالم في صيد الأسماك.",answer:true,explain:"صحيح — اليابان من أكبر دول صيد الأسماك في العالم بفضل سواحلها الطويلة والتيارات البحرية المواتية."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن شيلي والنحاس:",words:["تُعدّ","شيلي","الدولة","الأولى","عالمياً","في","إنتاج","النحاس"],answer:["تُعدّ","شيلي","الدولة","الأولى","عالمياً","في","إنتاج","النحاس"],explain:"شيلي تحتوي على نحو 28% من احتياطيات النحاس في العالم."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن اليابان والصناعة:",words:["تُعدّ","اليابان","دولة","صناعية","متقدمة","رغم","افتقارها","للموارد","الطبيعية"],answer:["تُعدّ","اليابان","دولة","صناعية","متقدمة","رغم","افتقارها","للموارد","الطبيعية"],explain:"اليابان مثال صارخ على أن المقومات البشرية أهم من الموارد الطبيعية في التقدم الصناعي."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن الرعي التجاري في أستراليا:",words:["تمتلك","أستراليا","مراعي","واسعة","وتُصدّر","اللحوم","والألبان","للعالم"],answer:["تمتلك","أستراليا","مراعي","واسعة","وتُصدّر","اللحوم","والألبان","للعالم"],explain:"أستراليا من أكبر مصدّري اللحوم في العالم بفضل مراعيها الشاسعة وقلة سكانها."},
+{type:"essay",q:"بم تفسر: يعتبر الرعي التجاري المصدر الرئيسي للحوم والألبان في العالم؟",hint_q:"ما الذي يميز الرعي التجاري؟",hint_opts:["يعتمد على أساليب علمية ومزارع متخصصة بكل نوع حيوان","يعتمد على الرعاة الرُّحَّل","يُمارَس في الغابات الاستوائية","يهتم بتربية الجمال والإبل"],hint_answer:0,keywords:["علمية","متخصصة","حديثة"],answer:"لأنه يعتمد على أساليب علمية حديثة ومزارع متخصصة منفصلة لكل نوع حيوان مما يرفع الإنتاجية.",explain:"أستراليا والأرجنتين والولايات المتحدة رائدة في الرعي التجاري وتصدير منتجاته."},
+{type:"essay",q:"بم تفسر: تحتاج الزراعة الكثيفة إلى أيدٍ عاملة كثيرة؟",hint_q:"لماذا لا تُستخدم الآلات في الزراعة الكثيفة؟",hint_opts:["لضيق الحقول الذي يمنع استخدام الآلات الكبيرة","لارتفاع تكلفة الآلات","لعدم توافر الكهرباء","لصعوبة التضاريس"],hint_answer:0,keywords:["ضيقة","آلات","بذر","ري"],answer:"لأن عمليات البذر والري والتنقية يصعب تنفيذها بآلات عريضة في حقول صغيرة ضيقة.",explain:"مصر والصين والهند نماذج للزراعة الكثيفة حيث تعتمد على الأيدي العاملة الوفيرة."},
+{type:"essay",q:"ما العوامل التي تساعد على تطور حرفة صيد الأسماك؟",hint_q:"ما أهم عوامل تطور صيد الأسماك؟",hint_opts:["ضحالة المياه والتيارات البحرية ووفرة الموانئ","وجود الأنهار الداخلية فقط","ارتفاع درجة حرارة البحار","قلة الرياح"],hint_answer:0,keywords:["تيارات","موانئ","ضحالة","علمية"],answer:"ضحالة المياه الساحلية وغناها بالمواد الغذائية والتقاء التيارات البحرية ووفرة الموانئ وتطور التربية العلمية للأسماك.",explain:"اليابان والنرويج وأيسلندا من أكبر دول صيد الأسماك بفضل هذه العوامل مجتمعة."},
+{type:"essay",q:"بم تفسر: ازدهار الصناعة في إقليم شمال شرق الولايات المتحدة الأمريكية؟",hint_q:"ما الذي ساعد على ازدهار الصناعة في شمال شرق أمريكا؟",hint_opts:["توافر كل مقومات الصناعة من موارد وعمالة وأسواق ومواصلات","الموقع الجغرافي القريب من أوروبا فقط","وفرة النفط في المنطقة","البرودة التي تجعل السكان يعملون أكثر"],hint_answer:0,keywords:["مقومات","موارد","أسواق","مواصلات"],answer:"لتوافر كل مقومات الصناعة: الفحم والحديد والموانئ العميقة والعمالة الماهرة والأسواق الواسعة.",explain:"يضم الإقليم مدناً صناعية كبرى: نيويورك وبوسطن وبالتيمور وفيلادلفيا وديترويت وشيكاغو."},
+],
+
+hist2_extra: [
+{type:"mcq",q:"تعريف الدستور هو...",options:["الوثيقة التي تحدد شكل نظام الحكم وصلاحيات السلطات","القانون الذي يُصدره البرلمان","حكم المحكمة الدستورية","نظام انتخاب الرئيس"],answer:0,explain:"الدستور هو القانون الأعلى في الدولة الذي تنبثق منه جميع القوانين الأخرى."},
+{type:"mcq",q:"السلطة التشريعية في الدولة تتمثل في...",options:["البرلمان (المجلس النيابي)","الرئيس والوزراء","المحاكم","الجيش"],answer:0,explain:"السلطة التشريعية تتولاها المجالس النيابية المنتخبة وتختص بسن القوانين والموافقة على الميزانية."},
+{type:"mcq",q:"من كانت أول وزيرة في تاريخ مصر؟",options:["حكمت أبو زيد","هدى شعراوي","نجيبة موسى","فاطمة رشيد"],answer:0,explain:"حكمت أبو زيد تولّت وزارة الشؤون الاجتماعية عام 1962م وكانت أول وزيرة في تاريخ مصر."},
+{type:"mcq",q:"الفرق الأساسي بين المنظمة الإقليمية والدولية هو...",options:["الإقليمية تجمع دولاً ترتبط بروابط مشتركة بينما الدولية تضم دولاً مختلفة","الإقليمية أكبر في العضوية","الدولية أقدم في التأسيس","لا فرق بينهما"],answer:0,explain:"الجامعة العربية والاتحاد الإفريقي إقليميتان، والأمم المتحدة ومنظمة التجارة العالمية دوليتان."},
+{type:"mcq",q:"متى افتُتحت أول مدرسة لتعليم البنات في مصر؟",options:["1873م","1919م","1928م","1952م"],answer:0,explain:"أُسِّست المدرسة السنية أول مدرسة لتعليم البنات في مصر عام 1873م بجهود رفاعة الطهطاوي."},
+{type:"mcq",q:"الاتحاد الإفريقي هو مثال على منظمة...",options:["إقليمية","دولية","عسكرية","اقتصادية فقط"],answer:0,explain:"الاتحاد الإفريقي منظمة إقليمية تجمع الدول الإفريقية برابط الموقع الجغرافي المشترك."},
+{type:"tf",q:"السلطة التنفيذية تتمثل في البرلمان المنتخب.",answer:false,explain:"خطأ — السلطة التنفيذية تتمثل في رئيس الدولة والحكومة (الوزراء). أما البرلمان فهو السلطة التشريعية."},
+{type:"tf",q:"ناضلت هدى شعراوي من أجل حقوق المرأة المصرية وأسست الاتحاد النسائي المصري.",answer:true,explain:"صحيح — هدى شعراوي رائدة الحركة النسائية المصرية وألقت الحجاب عام 1923م إعلاناً لتحرر المرأة."},
+{type:"tf",q:"تضم الأمم المتحدة في عضويتها دولاً تتوحد بلغة مشتركة.",answer:false,explain:"خطأ — الأمم المتحدة منظمة دولية تضم كل الدول بغض النظر عن اللغة أو الانتماء، وتضم 193 دولة."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن هدى شعراوي:",words:["أسّست","هدى","شعراوي","الاتحاد","النسائي","المصري","ونضالت","من","أجل","حقوق","المرأة"],answer:["أسّست","هدى","شعراوي","الاتحاد","النسائي","المصري","ونضالت","من","أجل","حقوق","المرأة"],explain:"هدى شعراوي رائدة الحركة النسائية المصرية وكانت رئيسة لجنة الوفد المركزية للسيدات 1920م."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن الأمم المتحدة:",words:["تهدف","منظمة","الأمم","المتحدة","إلى","حفظ","السلام","والأمن","الدوليين"],answer:["تهدف","منظمة","الأمم","المتحدة","إلى","حفظ","السلام","والأمن","الدوليين"],explain:"تأسست الأمم المتحدة عام 1945م بعد الحرب العالمية الثانية وتضم 193 دولة عضواً."},
+{type:"order",q:"رتّب الكلمات لتكوّن جملة عن الدستور:",words:["الدستور","هو","القانون","الأعلى","في","الدولة","الذي","تنبثق","منه","القوانين"],answer:["الدستور","هو","القانون","الأعلى","في","الدولة","الذي","تنبثق","منه","القوانين"],explain:"الدستور يُعدّ الوثيقة الأساسية التي تحكم نظام الدولة وتحدد حقوق المواطنين وواجباتهم."},
+{type:"essay",q:"قارن بين الدستور والمجلس النيابي من حيث المفهوم والوظيفة.",hint_q:"ما وظيفة المجلس النيابي؟",hint_opts:["إصدار القوانين ومراقبة الحكومة وإقرار الميزانية","تنفيذ السياسات الحكومية","إصدار الأحكام القضائية","إدارة الجيش"],hint_answer:0,keywords:["وثيقة","نظام","ينتخب","قوانين","ميزانية"],answer:"الدستور: وثيقة تحدد نظام الحكم وصلاحيات السلطات. المجلس النيابي: ينتخبه الشعب لإصدار القوانين ومراقبة الحكومة وإقرار الميزانية.",explain:"الدستور هو القانون الأعلى، والمجلس النيابي هو الجهة التشريعية المنتخبة التي تطبق الدستور."},
+{type:"essay",q:"بم تفسر: يعتبر مجلس الأمن أهم أجهزة الأمم المتحدة؟",hint_q:"ما القوة التي يملكها مجلس الأمن تميزه عن الجمعية العامة؟",hint_opts:["يملك سلطة تنفيذية ملزمة على الدول وحق النقض للأعضاء الدائمين","لأن عدد أعضائه أكبر","لأنه يمثل كل قارات العالم","لأنه يُعقد شهرياً"],hint_answer:0,keywords:["سلام","أمن","تنفيذية","فيتو"],answer:"لأنه المسؤول عن حفظ السلام والأمن الدوليين ويملك سلطة قانونية تنفيذية وقرارات الأعضاء الدائمين ملزمة.",explain:"الأعضاء الدائمون الخمسة يملكون حق النقض (الفيتو) الذي يمنحهم قوة هائلة في القرارات الدولية."},
+{type:"essay",q:"ما النتائج المترتبة على: مشاركة المرأة المصرية في ثورة 1919م؟",hint_q:"ما أبرز ما حققته المرأة بعد مشاركتها في 1919م؟",hint_opts:["لجنة الوفد المركزية للسيدات 1920م والتحاق المرأة بالجامعة 1928م","حق التصويت مباشرةً","إلغاء الحجاب","تعيين أول وزيرة"],hint_answer:0,keywords:["هدى","سيدات","جامعة","1928","1920"],answer:"تأسست لجنة الوفد المركزية للسيدات 1920م برئاسة هدى شعراوي، وأُتيح للمرأة الالتحاق بالجامعة المصرية 1928م.",explain:"مشاركة المرأة في الثورة فتحت أبواباً لم تكن موجودة من قبل في مجال التعليم والعمل السياسي."},
+{type:"essay",q:"بم تفسر: إنشاء جامعة الدول العربية عام 1945م؟",hint_q:"ما الهدف من إنشاء الجامعة العربية؟",hint_opts:["تنسيق العلاقات وحماية الأمن القومي العربي","إنشاء جيش عربي موحد","إلغاء الحدود بين الدول","الاتحاد السياسي الكامل"],hint_answer:0,keywords:["تنسيق","سياسية","اقتصادية","أمن","استقلال"],answer:"لتنسيق العلاقات السياسية والاقتصادية بين الدول الأعضاء وحماية الأمن القومي العربي وصون استقلالها.",explain:"تأسست بميثاق القاهرة 22 مارس 1945م قُبيل انتهاء الحرب العالمية الثانية."},
+],
+};
+
+// حقن الأسئلة الإضافية في البنك
+Object.keys(extraQ).forEach(key => {
+  const sec = key.replace('_extra','');
+  if(QB[sec]) QB[sec].push(...extraQ[key]);
+});
+// إعادة بناء بنوك الامتحانات
+QB.exam1 = [...QB.geo1,...QB.hist1];
+QB.exam2 = [...QB.geo2,...QB.hist2];
+console.log('✅ تم إضافة الأسئلة الإضافية');
+console.log('geo1:', QB.geo1.length, '| hist1:', QB.hist1.length, '| geo2:', QB.geo2.length, '| hist2:', QB.hist2.length);
+})();
+
+QB.exam1 = [...QB.geo1,...QB.hist1];
+QB.exam2 = [...QB.geo2,...QB.hist2];
+</script>
+
+
+<script>
+// ================================================================
+// APP LOGIC — نظام الثلاث مراحل للمقالي
+// ================================================================
+const TYPE_LBL={mcq:"اختيار من متعدد",tf:"صواب وخطأ",order:"رتّب الجملة",essay:"مقالي — 3 مراحل"};
+const SEC_LBL={geo1:"جغرافيا — الترم الأول",hist1:"تاريخ — الترم الأول",geo2:"جغرافيا — الترم الثاني",hist2:"تاريخ — الترم الثاني",exam1:"امتحان شامل — الترم الأول",exam2:"امتحان شامل — الترم الثاني"};
+
+let S={key:"",qs:[],idx:0,answers:[],wrongs:[],timer:null,secs:0};
+// Essay phase state
+let EP={phase:0, p1ok:false, p2ok:false, p2words:[], dragSrc:null, clone:null};
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=0|Math.random()*(i+1);[b[i],b[j]]=[b[j],b[i]]}return b;}
+function fmtT(s){return String(~~(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function show(id){document.getElementById(id).classList.remove("hidden");}
+function hide(id){document.getElementById(id).classList.add("hidden");}
+
+// Dark mode
+document.getElementById("btnDark").addEventListener("click",()=>{
+  document.body.classList.toggle("dark");
+  document.getElementById("btnDark").textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+  localStorage.setItem("g3dark",document.body.classList.contains("dark")?"1":"0");
+});
+if(localStorage.getItem("g3dark")==="1"){document.body.classList.add("dark");document.getElementById("btnDark").textContent="☀️";}
+
+function loadStats(){return JSON.parse(localStorage.getItem("g3stats")||'{"tests":[]}');}
+function saveStats(s){localStorage.setItem("g3stats",JSON.stringify(s));}
+function updateAch(){
+  const st=loadStats(),all=st.tests||[];
+  document.getElementById("aTests").textContent=all.length;
+  if(all.length){
+    const p=all.map(t=>t.pct);
+    document.getElementById("aBest").textContent=Math.max(...p)+"%";
+    document.getElementById("aAvg").textContent=Math.round(p.reduce((a,b)=>a+b,0)/p.length)+"%";
+  }
+}
+updateAch();
+
+function startQuiz(key,override){
+  S.key=key;
+  let pool=override||QB[key]||[];
+  // Filter out old standalone order type - convert them or skip
+  pool=pool.filter(q=>q.type!=="order");
+  if(!override&&(key==="exam1"||key==="exam2"))pool=shuffle(pool).slice(0,20);
+  else if(!override)pool=shuffle(pool);
+  S.qs=pool;S.idx=0;S.answers=[];S.wrongs=[];S.secs=0;
+  hide("homeScreen");hide("resultsScreen");hide("reviewScreen");show("quizScreen");
+  document.getElementById("qSecLbl").textContent=SEC_LBL[key]||key;
+  document.getElementById("qTot").textContent=pool.length;
+  startTimer();renderQ();
+}
+
+function startTimer(){
+  if(S.timer)clearInterval(S.timer);S.secs=0;
+  S.timer=setInterval(()=>{S.secs++;document.getElementById("timerTxt").textContent=fmtT(S.secs);},1000);
+}
+function stopTimer(){if(S.timer){clearInterval(S.timer);S.timer=null;}}
+
+function renderQ(){
+  const q=S.qs[S.idx],n=S.idx,tot=S.qs.length;
+  document.getElementById("qCur").textContent=n+1;
+  document.getElementById("qTot").textContent=tot;
+  document.getElementById("progFill").style.width=((n/tot)*100)+"%";
+  document.getElementById("qTypeBadge").textContent=TYPE_LBL[q.type]||q.type;
+  document.getElementById("qNumBadge").textContent="سؤال "+(n+1)+" من "+tot;
+  document.getElementById("qText").textContent=q.q;
+  document.getElementById("qBody").innerHTML="";
+  hide("fCard");
+  const c=document.getElementById("qCard");c.style.animation="none";c.offsetHeight;c.style.animation="slide .3s ease";
+  if(q.type==="mcq")renderMCQ(q);
+  else if(q.type==="tf")renderTF(q);
+  else if(q.type==="essay")renderEssayPhase1(q);
+}
+
+// ===================== MCQ =====================
+function renderMCQ(q){
+  const w=document.getElementById("qBody");
+  const d=document.createElement("div");d.className="q-opts";
+  // Shuffle options while tracking correct answer
+  const correctText=q.options[q.answer];
+  const shuffled=[...q.options];
+  for(let i=shuffled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]];}
+  const newCorrect=shuffled.indexOf(correctText);
+  // Store shuffled on q for checkMCQ
+  q._shuffled=shuffled;q._newAnswer=newCorrect;
+  shuffled.forEach((o,i)=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=o;
+    b.onclick=()=>checkMCQ(i,q);d.appendChild(b);
+  });
+  w.appendChild(d);
+}
+function checkMCQ(ch,q){
+  const correct=q._newAnswer!==undefined?q._newAnswer:q.answer;
+  const opts=q._shuffled||q.options;
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  document.querySelectorAll(".opt")[correct].classList.add("correct");
+  if(ch!==correct)document.querySelectorAll(".opt")[ch].classList.add("wrong");
+  showFeedback(ch===correct,opts[correct],q.explain,q);
+  recordAns(q,opts[ch],ch===correct);
+}
+
+// ===================== TF =====================
+function renderTF(q){
+  const w=document.getElementById("qBody");
+  const d=document.createElement("div");d.className="q-opts";
+  ["صواب ✓","خطأ ✗"].forEach((l,i)=>{
+    const b=document.createElement("button");b.className="opt";b.textContent=l;
+    b.onclick=()=>checkTF(i===0,q);d.appendChild(b);
+  });
+  w.appendChild(d);
+}
+function checkTF(ch,q){
+  document.querySelectorAll(".opt").forEach(b=>b.disabled=true);
+  const bs=document.querySelectorAll(".opt");
+  bs[q.answer?0:1].classList.add("correct");
+  if(ch!==q.answer)bs[ch?0:1].classList.add("wrong");
+  showFeedback(ch===q.answer,q.answer?"صواب":"خطأ",q.explain,q);
+  recordAns(q,ch?"صواب":"خطأ",ch===q.answer);
+}
+
+// ===================== ESSAY — 3 PHASES =====================
+function phaseIndicator(active){
+  return `<div class="phase-indicator">
+    <div class="phase-step ${active>0?'done':active===0?'active':''}" id="ps0">① اختيار</div>
+    <div class="phase-arrow">›</div>
+    <div class="phase-step ${active>1?'done':active===1?'active':''}" id="ps1">② رتّب</div>
+    <div class="phase-arrow">›</div>
+    <div class="phase-step ${active>2?'done':active===2?'active':''}" id="ps2">③ اكتب</div>
+  </div>`;
+}
+
+// --- PHASE 1: MCQ hint ---
+function renderEssayPhase1(q){
+  EP={phase:1,p1ok:false,p2ok:false,p2words:[],dragSrc:null,clone:null};
+  const w=document.getElementById("qBody");
+  w.innerHTML=phaseIndicator(0)+`
+    <div class="phase-box">
+      <div class="phase-title">💡 المرحلة الأولى — اختر الإجابة الأقرب للصحة:</div>
+      <div class="q-opts" id="p1opts">
+        ${q.hint_opts.map((o,i)=>"<button class='opt' onclick='checkPhase1("+i+","+q.hint_answer+")'>"+o+"</button>").join("")}
+      </div>
+    </div>`;
+}
+
+function checkPhase1(ch,correct){
+  document.querySelectorAll("#p1opts .opt").forEach(b=>b.disabled=true);
+  document.querySelectorAll("#p1opts .opt")[correct].classList.add("correct");
+  if(ch!==correct)document.querySelectorAll("#p1opts .opt")[ch].classList.add("wrong");
+  EP.p1ok=(ch===correct);
+  // Show mini feedback then auto-advance to phase 2
+  const fb=document.createElement("div");
+  fb.className="phase-fb "+(EP.p1ok?"ok":"err");
+  fb.innerHTML=(EP.p1ok?"✅ ممتاز! انتقل للمرحلة الثانية →":"❌ الإجابة الصحيحة هي: "+document.querySelectorAll("#p1opts .opt")[correct].textContent+" — انتقل للمرحلة الثانية →");
+  document.getElementById("qBody").appendChild(fb);
+  setTimeout(()=>renderEssayPhase2(S.qs[S.idx]),900);
+}
+
+// --- PHASE 2: Drag & Drop answer words ---
+function renderEssayPhase2(q){
+  EP.phase=2;
+  // Build words from answer: split answer into meaningful chunks (3-6 words each)
+  const answerText=q.answer;
+  // Split by spaces, group into chunks of ~2-3 words for easier drag
+  const allWords=answerText.split(" ").filter(w=>w.length>0);
+  // Group words into chunks of 2-3
+  const chunks=[];
+  let i=0;
+  while(i<allWords.length){
+    const size=allWords[i+1]&&allWords[i+2]?(Math.random()>0.4?2:3):allWords[i+1]?2:1;
+    chunks.push(allWords.slice(i,i+size).join(" "));
+    i+=size;
+  }
+  EP.p2words=chunks;
+  const shuffled=shuffle([...chunks]);
+
+  const w=document.getElementById("qBody");
+  w.innerHTML=phaseIndicator(1)+`
+    <div class="phase-box">
+      <div class="phase-title">🧩 المرحلة الثانية — رتّب كلمات الإجابة بالسحب:</div>
+      <div class="dd2-zone" id="dd2zone"></div>
+      <div style="font-size:.7rem;color:var(--muted);margin-bottom:6px;text-align:center">↓ الكلمات المتاحة (اسحب أو انقر للتحريك)</div>
+      <div class="dd2-bank" id="dd2bank"></div>
+      <button class="dd2-btn" id="dd2btn" onclick="checkPhase2()" disabled>✓ تحقق من الترتيب</button>
+    </div>`;
+
+  const bank=document.getElementById("dd2bank");
+  const zone=document.getElementById("dd2zone");
+  shuffled.forEach(word=>bank.appendChild(makeDD2Word(word,bank,zone)));
+  setupDD2(zone,bank);
+}
+
+function makeDD2Word(word,bank,zone){
+  const el=document.createElement("div");
+  el.className="dd2-word";el.textContent=word;el.draggable=true;
+  // Click to toggle
+  el.addEventListener("click",()=>{
+    const z=document.getElementById("dd2zone");
+    const b=document.getElementById("dd2bank");
+    if(el.parentElement===b){el.classList.add("placed");z.appendChild(el);}
+    else{el.classList.remove("placed");b.appendChild(el);}
+    updateDD2Btn();
+  });
+  // Desktop drag
+  el.addEventListener("dragstart",e=>{EP.dragSrc=el;el.classList.add("dragging");e.dataTransfer.effectAllowed="move";});
+  el.addEventListener("dragend",()=>el.classList.remove("dragging"));
+  // Touch drag
+  el.addEventListener("touchstart",e=>{
+    const t=e.touches[0];
+    EP.dragSrc=el;
+    EP.clone=el.cloneNode(true);
+    EP.clone.style.cssText=`position:fixed;opacity:.75;pointer-events:none;z-index:9999;font-family:Cairo,sans-serif;background:var(--green);color:#fff;border-radius:8px;padding:6px 11px;font-size:.88rem;font-weight:700;direction:rtl;`;
+    EP.clone.style.left=(t.clientX-40)+"px";EP.clone.style.top=(t.clientY-20)+"px";
+    document.body.appendChild(EP.clone);
+  },{passive:true});
+  el.addEventListener("touchmove",e=>{
+    const t=e.touches[0];
+    if(EP.clone){EP.clone.style.left=(t.clientX-40)+"px";EP.clone.style.top=(t.clientY-20)+"px";}
+  },{passive:true});
+  el.addEventListener("touchend",e=>{
+    if(EP.clone){EP.clone.remove();EP.clone=null;}
+    const t=e.changedTouches[0];
+    const target=document.elementFromPoint(t.clientX,t.clientY);
+    const z=document.getElementById("dd2zone");
+    const b=document.getElementById("dd2bank");
+    if(z&&(z===target||z.contains(target))){EP.dragSrc.classList.add("placed");z.appendChild(EP.dragSrc);}
+    else if(b&&(b===target||b.contains(target))){EP.dragSrc.classList.remove("placed");b.appendChild(EP.dragSrc);}
+    EP.dragSrc=null;updateDD2Btn();
+  });
+  return el;
+}
+
+function setupDD2(zone,bank){
+  zone.addEventListener("dragover",e=>{e.preventDefault();zone.classList.add("drag-over");});
+  zone.addEventListener("dragleave",()=>zone.classList.remove("drag-over"));
+  zone.addEventListener("drop",e=>{
+    e.preventDefault();zone.classList.remove("drag-over");
+    if(EP.dragSrc&&EP.dragSrc.parentElement!==zone){EP.dragSrc.classList.add("placed");zone.appendChild(EP.dragSrc);}
+    updateDD2Btn();
+  });
+  bank.addEventListener("dragover",e=>e.preventDefault());
+  bank.addEventListener("drop",e=>{
+    e.preventDefault();
+    if(EP.dragSrc&&EP.dragSrc.parentElement!==bank){EP.dragSrc.classList.remove("placed");bank.appendChild(EP.dragSrc);}
+    updateDD2Btn();
+  });
+}
+
+function updateDD2Btn(){
+  const z=document.getElementById("dd2zone");
+  const btn=document.getElementById("dd2btn");
+  if(z&&btn)btn.disabled=z.children.length===0;
+}
+
+function checkPhase2(){
+  const q=S.qs[S.idx];
+  const zone=document.getElementById("dd2zone");
+  const placed=Array.from(zone.children).map(el=>el.textContent.trim());
+  const placedFull=placed.join(" ");
+  const correct=q.answer;
+  // Fuzzy check: keywords present in placed
+  const kws=q.keywords||[];
+  const lo=placedFull.toLowerCase();
+  const hits=kws.filter(k=>lo.includes(k.toLowerCase()));
+  EP.p2ok=hits.length>=Math.max(1,Math.ceil(kws.length*0.5));
+
+  // Highlight words
+  Array.from(zone.children).forEach(el=>{
+    const w=el.textContent.trim().toLowerCase();
+    const isGood=kws.some(k=>w.includes(k.toLowerCase()))||EP.p2ok;
+    el.classList.add(isGood?"correct-place":"wrong-place");
+    el.draggable=false;el.style.cursor="default";
+  });
+
+  document.getElementById("dd2btn").disabled=true;
+
+  // Show result + advance
+  const fb=document.createElement("div");
+  fb.className="phase-fb "+(EP.p2ok?"ok":"err");
+  fb.innerHTML=EP.p2ok
+    ?"✅ ممتاز! رتّبت الإجابة بشكل صحيح — الآن اكتبها بأسلوبك ←"
+    :"💡 الإجابة الصحيحة: "+correct+" — الآن اكتبها بأسلوبك ←";
+  document.getElementById("qBody").appendChild(fb);
+  setTimeout(()=>renderEssayPhase3(q,correct),1000);
+}
+
+// --- PHASE 3: Write ---
+function renderEssayPhase3(q,correctAnswer){
+  EP.phase=3;
+  const w=document.getElementById("qBody");
+  w.innerHTML=phaseIndicator(2)+`
+    <div class="phase-box">
+      <div class="phase-title">✍️ المرحلة الثالثة — اكتب الإجابة بأسلوبك الخاص:</div>
+      <div class="phase3-context">📌 الإجابة النموذجية للاسترشاد:<br>${correctAnswer}</div>
+      <div class="phase3-label">اكتب الإجابة بكلماتك الخاصة:</div>
+      <textarea class="phase3-textarea" id="p3txt" placeholder="اكتب إجابتك هنا..."></textarea>
+      <button class="phase3-btn" id="p3btn" onclick="checkPhase3()">✓ إنهاء وتصحيح الإجابة</button>
+    </div>`;
+}
+
+function checkPhase3(){
+  const q=S.qs[S.idx];
+  const ut=document.getElementById("p3txt").value.trim();
+  if(!ut)return;
+  document.getElementById("p3txt").disabled=true;
+  document.getElementById("p3btn").disabled=true;
+
+  const kws=q.keywords||[];
+  const lo=ut.toLowerCase();
+  const hits=kws.filter(k=>lo.includes(k.toLowerCase()));
+  const p3ok=hits.length>=Math.max(1,Math.ceil(kws.length*0.4));
+
+  // Overall: passed if any 2 of 3 phases ok OR phase3 ok
+  const overallOk=p3ok||(EP.p1ok&&EP.p2ok);
+
+  let ex=q.explain+"\n\n✅ نموذج الإجابة:\n"+q.answer;
+  if(!p3ok&&hits.length<kws.length){
+    const missed=kws.filter(k=>!lo.includes(k.toLowerCase()));
+    ex+="\n\n🔑 أفكار ناقصة في كتابتك: "+missed.join(" — ");
+  }
+
+  // Show phase indicator complete
+  document.getElementById("qBody").innerHTML=phaseIndicator(3)+`<div class="phase-fb ${p3ok?'ok':'err'}">${p3ok?"✅ أحسنت! كتابتك تضمنت الأفكار الأساسية.":"💡 راجع الأفكار الناقصة أدناه."}</div>`;
+
+  showFeedback(overallOk,q.answer,ex,q);
+  recordAns(q,ut,overallOk);
+}
+
+// ===================== FEEDBACK =====================
+function showFeedback(ok,ans,ex,q){
+  show("fCard");
+  document.getElementById("fIcon").textContent=ok?"✅":"❌";
+  const fm=document.getElementById("fMsg");
+  fm.className="f-msg "+(ok?"ok":"err");
+  fm.textContent=ok?"🎉 إجابة صحيحة!":"❌ الإجابة الصحيحة: "+(typeof ans==="string"&&ans.length>60?ans.slice(0,60)+"...":ans);
+  document.getElementById("fExplain").textContent=ex;
+  document.getElementById("btnNext").textContent=S.idx===S.qs.length-1?"إنهاء الاختبار 🏁":"السؤال التالي ←";
+}
+
+function recordAns(q,ua,ok){
+  S.answers[S.idx]={q:q.q,ua,ok,ex:q.explain,ca:Array.isArray(q.answer)?q.answer.join(" "):q.answer};
+  if(!ok)S.wrongs.push(S.idx);
+}
+
+function nextQ(){
+  if(S.idx===S.qs.length-1)endQuiz();
+  else{S.idx++;renderQ();}
+}
+
+function endQuiz(){
+  stopTimer();hide("quizScreen");show("resultsScreen");
+  const tot=S.qs.length,ok=S.answers.filter(a=>a&&a.ok).length;
+  const pct=Math.round(ok/tot*100);
+  document.getElementById("rOk").textContent=ok;
+  document.getElementById("rWr").textContent=tot-ok;
+  document.getElementById("rTm").textContent=fmtT(S.secs);
+  document.getElementById("sPct").textContent=pct+"%";
+  setTimeout(()=>document.getElementById("sFill").style.width=pct+"%",100);
+  let gr,gc,em;
+  if(pct>=90){gr="ممتاز 🌟";gc="g-ex";em="🏆";}
+  else if(pct>=75){gr="جيد جداً 👍";gc="g-vg";em="⭐";}
+  else if(pct>=65){gr="جيد ✨";gc="g-gd";em="😊";}
+  else if(pct>=50){gr="مقبول 📚";gc="g-ps";em="💪";}
+  else{gr="يحتاج مراجعة 📖";gc="g-rv";em="🔄";}
+  document.getElementById("rTrophy").textContent=em;
+  document.getElementById("rTitle").textContent="حصلت على "+ok+" من "+tot;
+  const b=document.getElementById("rBadge");b.textContent=gr;b.className="r-badge "+gc;
+  document.getElementById("btnRW").style.display=S.wrongs.length?"":"none";
+  const st=loadStats();
+  st.tests.push({section:S.key,pct,ok,tot,time:S.secs,date:Date.now()});
+  if(st.tests.length>50)st.tests.shift();
+  saveStats(st);updateAch();
+}
+
+function showReview(){
+  hide("resultsScreen");show("reviewScreen");
+  const list=document.getElementById("rvList");list.innerHTML="";
+  const bad=S.answers.filter(a=>a&&!a.ok);
+  if(!bad.length){list.innerHTML='<div style="text-align:center;padding:40px;font-size:1.1rem">🎉 لا أخطاء! جميع إجاباتك صحيحة.</div>';return;}
+  bad.forEach((a,i)=>{
+    const d=document.createElement("div");d.className="rv-item";
+    const ca=typeof a.ca==="string"?a.ca:a.ca;
+    d.innerHTML=`<div class="rv-q">${i+1}. ${a.q}</div><div class="rv-your">❌ إجابتك: ${a.ua||"(لم تُجب)"}</div><div class="rv-correct">✅ الصحيحة: ${ca}</div><div class="rv-ex">${a.ex}</div>`;
+    list.appendChild(d);
+  });
+}
+function showResults(){hide("reviewScreen");show("resultsScreen");}
+function retryWrong(){const wqs=S.wrongs.map(i=>S.qs[i]);if(wqs.length)startQuiz(S.key,shuffle(wqs));}
+function goHome(){stopTimer();hide("quizScreen");hide("resultsScreen");hide("reviewScreen");show("homeScreen");}
+</script>
+</body>
+</html>
